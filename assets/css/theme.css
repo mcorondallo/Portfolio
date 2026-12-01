@@ -1034,12 +1034,18 @@ h1.major, h2.major, h3.major, h4.major, h5.major, h6.major,
 }
 
 @media screen and (max-width: 560px) {
-	.beyond-work-grid {
-		grid-template-columns: 1fr;
+	/* Two compact columns keep the hobbies short enough not to bury the timeline */
+	.beyond-work-item {
+		padding: 1.1rem 1rem;
 	}
 
-	.beyond-work-item {
-		padding: 1.5rem;
+	.beyond-work-item h4 {
+		font-size: .6875rem;
+		letter-spacing: .08em;
+	}
+
+	.beyond-work-item p {
+		font-size: .8125rem;
 	}
 }
 
@@ -1883,4 +1889,25 @@ button.dept-reset:hover {
 	.projects-category-header {
 		transition: none;
 	}
+}
+
+/* ---- About me: hobbies sit right under the bio ------------------------- */
+#beyond-work.core-expertise {
+	margin: 2.5rem 0 clamp(2.5rem, 5vw, 4rem);
+}
+
+.about-subhead,
+#main article .about-subhead {
+	font-family: var(--font-body);
+	font-size: .75rem;
+	font-weight: 500;
+	letter-spacing: .15em;
+	text-transform: uppercase;
+	color: var(--gold);
+	margin: 0 0 1rem;
+}
+
+/* Card text uses one size across the page (15px) */
+.help-lane p {
+	font-size: .9375rem;
 }
