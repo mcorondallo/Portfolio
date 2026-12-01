@@ -4,6 +4,31 @@
 // ids in index.html; each one becomes a button that opens that project.
 // ============================================
 (function () {
+	// One plain-language line per tool, shown when a visitor hovers or focuses a chip
+	var NOTES = {
+		'Excel': "Microsoft's spreadsheet program.",
+		'SQL Server': "Microsoft's database software, where company data is stored.",
+		'SharePoint': "Microsoft's platform for sharing files and company intranet sites.",
+		'Jira': 'A tool teams use to log, track and resolve requests (tickets).',
+		'Databricks': 'A cloud platform for storing and analysing very large amounts of data.',
+		'Microsoft Fabric': "Microsoft's all-in-one data platform: storage, data preparation and reporting.",
+		'Alteryx': 'A tool that cleans and combines data with visual, drag-and-drop steps.',
+		'n8n': 'A tool that connects apps and automates routine tasks.',
+		'Power Automate': "Microsoft's tool for automating routine tasks across apps.",
+		'Unity Catalog': "Databricks' central register of data: who owns it and who can access it.",
+		'Power Query': "Power BI's built-in tool for cleaning and reshaping data before it is used in a report.",
+		'DAX': "The formula language of Power BI, used to define calculations such as totals or year-on-year change.",
+		'SQL': 'The standard language for asking questions of a database.',
+		'Microsoft Entra ID': "Microsoft's login and identity system: it decides who you are and what you can open.",
+		'Row-level security': 'A rule that shows each person only the rows of data they are allowed to see, for example their own region.',
+		'Saviynt': 'A platform that manages who gets access to which tools, and reviews it regularly.',
+		'Power BI': "Microsoft's tool for building interactive reports and dashboards.",
+		'Tableau': 'A data visualisation tool for building interactive reports and dashboards.',
+		'AI agents': 'Programs that act on their own, within set rules, to complete a task.',
+		'Data Academy': 'My company-wide training programme on data and reporting tools.',
+		'Confluence': 'A team wiki where guides and documentation are kept.'
+	};
+
 	var STEPS = [
 		{
 			id: 'sources', icon: 'fa-folder-open', label: 'Sources',
@@ -42,7 +67,7 @@
 			title: 'The right people see the right data',
 			what: 'Each person only sees what their job requires, every dataset has an owner, and access is easy to review.',
 			help: 'I design who sees what (role-based access and row-level security) and keep it simple to manage as teams change.',
-			tools: ['Entra ID', 'Row-level security', 'Saviynt'],
+			tools: ['Microsoft Entra ID', 'Row-level security', 'Saviynt'],
 			projects: ['governance']
 		},
 		{
@@ -107,6 +132,7 @@
 		var panel = root.querySelector('.dj-panel');
 		var buttons = [];
 		var current = 0;
+		function panelBox() { return panel.getBoundingClientRect(); }
 
 		STEPS.forEach(function (step, i) {
 			var li = el('li', 'dj-step');
@@ -175,7 +201,24 @@
 
 			var foot = el('div', 'dj-foot');
 			var tools = el('div', 'dj-tools');
-			step.tools.forEach(function (t) { tools.appendChild(el('span', 'dj-tool', t)); });
+			step.tools.forEach(function (t) {
+				var chip = el('span', 'dj-tool', t);
+				var note = NOTES[t];
+				if (note) {
+					chip.tabIndex = 0;
+					chip.setAttribute('data-note', note);
+					chip.setAttribute('aria-label', t + ': ' + note);
+					var place = function () {
+						// keep the note inside the panel: flip it to the right edge when the chip is near it
+						var box = panelBox();
+						var r = chip.getBoundingClientRect();
+						chip.classList.toggle('note-right', r.left + 260 > box.right);
+					};
+					chip.addEventListener('mouseenter', place);
+					chip.addEventListener('focus', place);
+				}
+				tools.appendChild(chip);
+			});
 			foot.appendChild(tools);
 
 			var related = step.projects.filter(projectTitle);
