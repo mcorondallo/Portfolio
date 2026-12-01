@@ -502,7 +502,7 @@
 				e.preventDefault();
 				$('html, body').stop().animate({
 					scrollTop: target.offset().top - 80
-				}, 800, 'swing');
+				}, 300, 'swing');
 			}
 		});
 	});

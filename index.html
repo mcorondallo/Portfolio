@@ -30,7 +30,7 @@
 				if (scrollDownBtn) {
 					scrollDownBtn.addEventListener('click', function() {
 						// Find the first visible section dynamically
-						const sections = ['story', 'projects', 'contact'];
+						const sections = ['awards', 'projects', 'story', 'contact'];
 						let firstSection = null;
 						
 						for (let sectionId of sections) {
@@ -105,7 +105,7 @@
 				}
 			}
 		</script>
-		<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a0a'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='44' text-anchor='middle' fill='%23c9a24b'%3EM%3C/text%3E%3C/svg%3E">
+		<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230a0a0a'/%3E%3Crect x='11' y='36' width='11' height='17' rx='2' fill='%23c9a24b'/%3E%3Crect x='26.5' y='24' width='11' height='29' rx='2' fill='%23c9a24b'/%3E%3Crect x='42' y='11' width='11' height='42' rx='2' fill='%23e4c675'/%3E%3C/svg%3E">
 		<title>Maxime CORON-DALL'O</title>
 		<meta charset="utf-8" />
 		<meta name="description" content="Portfolio">
@@ -271,6 +271,10 @@
 <!-- Staggered Navigation Menu (Top Right) -->
 <nav id="staggeredNav" class="staggered-nav" role="navigation" aria-label="Main navigation">
 	<div class="staggered-nav-container">
+		<a href="https://drive.google.com/file/d/15jEnH52g5Xee2CJtqH8hmspyJklg1msR/view?usp=sharing" class="contact-quicklink cv-quicklink" target="_blank" rel="noopener" aria-label="Download my CV">
+			<i class="fas fa-download" aria-hidden="true"></i>
+			<span class="contact-quicklink-text">Download CV</span>
+		</a>
 		<a href="#contact" class="contact-quicklink" aria-label="Jump to contact section">
 			<i class="fas fa-envelope" aria-hidden="true"></i>
 			<span class="contact-quicklink-text">Contact Me</span>
@@ -285,23 +289,19 @@
 				<span class="item-icon" aria-hidden="true"><i class="fas fa-home"></i></span>
 				<span class="item-label">Home</span>
 			</a>
-			<a href="#story" class="staggered-item" data-index="2" role="menuitem">
-				<span class="item-icon" aria-hidden="true"><i class="fas fa-book-open"></i></span>
-				<span class="item-label">My Story</span>
+			<a href="#awards" class="staggered-item" data-index="2" role="menuitem">
+				<span class="item-icon" aria-hidden="true"><i class="fas fa-trophy"></i></span>
+				<span class="item-label">Awards</span>
 			</a>
-			<a href="#core-expertise" class="staggered-item" data-index="3" role="menuitem">
-				<span class="item-icon" aria-hidden="true"><i class="fas fa-star"></i></span>
-				<span class="item-label">Core Expertise</span>
-			</a>
-			<a href="#projects" class="staggered-item" data-index="4" role="menuitem">
+			<a href="#projects" class="staggered-item" data-index="3" role="menuitem">
 				<span class="item-icon" aria-hidden="true"><i class="fas fa-project-diagram"></i></span>
 				<span class="item-label">Projects</span>
 			</a>
-			<a href="#awards" class="staggered-item" data-index="5" role="menuitem">
-				<span class="item-icon" aria-hidden="true"><i class="fas fa-trophy"></i></span>
-				<span class="item-label">Awards & Recognition</span>
+			<a href="#story" class="staggered-item" data-index="4" role="menuitem">
+				<span class="item-icon" aria-hidden="true"><i class="fas fa-user"></i></span>
+				<span class="item-label">About me</span>
 			</a>
-			<a href="#contact" class="staggered-item" data-index="6" role="menuitem">
+			<a href="#contact" class="staggered-item" data-index="5" role="menuitem">
 				<span class="item-icon" aria-hidden="true"><i class="fas fa-envelope"></i></span>
 				<span class="item-label">Let's Connect</span>
 			</a>
@@ -318,9 +318,9 @@
 					<header id="header">
 						<div class="content" style="display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100%;">
 									<div class="inner" style="text-align: center;">
-										<p class="hero-eyebrow">Chapter Lead · Business Intelligence · Amsterdam</p>
+										<p class="hero-eyebrow">Portfolio · Business Intelligence · Amsterdam</p>
 										<h1 id="hero-name"><span class="hero-first-name">MAXIME</span> <span class="hero-last-name">CORON-DALL'O</span></h1>
-										<p class="tagline">I connect data, people and ideas</p>
+										<p class="tagline">I help people connect their ideas to their data</p>
 									</div>
 									
 									<!-- Technology Showcase -->
@@ -357,19 +357,456 @@
 					
 					<!-- About -->
 						<!-- Story Section (Merged: About + Bio + Work + Timeline) -->
+						<article class="scroll-reveal">
+								<!-- Awards & Recognition -->
+								<div id="awards"></div>
+								<p class="section-eyebrow">01 — Awards</p>
+								<h2 class="major">Awards & Recognition</h2>
+								<div class="community-grid">
+									<div class="community-item scroll-reveal-delay-1 award-card">
+										<h4><i class="fas fa-trophy"></i> Dutch Interactive Award 2023</h4>
+										<p><strong>Participated in the Dutch Interactive Award 2023</strong> for the Data Academy initiative - recognition for innovative approach to enterprise-wide BI education and user enablement.</p>
+										<img loading="lazy" decoding="async" src="https://www.emerce.nl/content/uploads/2024/06/53775173849_5e4a811e35_k.jpg" alt="Dutch Interactive Award 2023" onerror="this.remove()">
+									</div>
+
+									<div class="community-item scroll-reveal-delay-2 award-card">
+										<h4><i class="fas fa-award"></i> Mileway AI Challenge Winner</h4>
+										<p><strong>Won the company-wide Mileway AI Challenge 2025 with Nomos AI</strong>, a pre-active AI arrears management system built on Microsoft Fabric. A machine learning model predicts collection outcomes and connected AI agents trigger automated reminders, an innovative application of AI and automation to a real business problem.</p>
+										<img src="assets/images/mileway-ai-challenge.jpg" alt="Receiving the 2025 Mileway AI Challenge winning project cheque for Nomos AI" loading="lazy" onerror="this.remove()">
+										<a href="https://www.linkedin.com/posts/maxime-corondallo_mileway-activity-7357334877232398336-i5OG" target="_blank" class="text-link">View on LinkedIn →</a>
+									</div>
+								</div>
+						</article>
+
+							<article class="scroll-reveal" id="projects">
+								<p class="section-eyebrow">02 — Projects</p>
+								<h2 class="major">Projects</h2>
+
+								<!-- Project Expanders -->
+								<div class="projects-expander-container">
+							<!-- Category: AI & Automation -->
+							<div class="projects-category expanded">
+								<button type="button" class="projects-category-header" aria-expanded="true">
+									<i class="fas fa-robot category-icon"></i>
+									<span class="category-title">AI & Automation</span>
+									<span class="category-count">4</span>
+									<i class="fas fa-chevron-down category-chevron"></i>
+								</button>
+								<div class="projects-category-body">
+									<div class="project-expander-item">
+										<div class="project-expander-header">
+											<h3><i class="fas fa-database"></i> Databricks Genie & Warehouse Migration</h3>
+											<span class="expander-icon">▼</span>
+										</div>
+										<div class="project-expander-content">
+											<div class="project-panel">
+												<div class="project-panel-row">
+													<div class="project-panel-text">
+														<p>I'm working hands-on with Databricks Genie at Mileway, as part of the move from our existing data warehouse to Databricks.</p>
+														<ul>
+															<li>Managing Databricks workspaces and notebooks</li>
+															<li>Drafting the migration plan from the existing data warehouse to Databricks</li>
+															<li>Developing skills for Databricks Genie</li>
+														</ul>
+														<div class="project-stack"><span class="project-stack-label">Tech Stack</span><span class="skill-tag">Databricks</span><span class="skill-tag">Databricks Genie</span><span class="skill-tag">Notebooks</span><span class="skill-tag">SQL</span></div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="project-expander-item">
+										<div class="project-expander-header">
+											<h3><i class="fas fa-network-wired"></i> Jira & Rovo AI Documentation Knowledge System</h3>
+											<span class="expander-icon">▼</span>
+										</div>
+										<div class="project-expander-content">
+											<div class="project-panel">
+												<div class="project-panel-row">
+													<div class="project-panel-text">
+														<p>Reshaped internal documentation so a Rovo AI agent and its sub-agents can browse, retrieve, and apply the right knowledge depending on the request. The project turns static Jira and documentation content into a structured knowledge base with clearer ownership, skills, and routing logic for agent-assisted work.</p>
+														<p><strong>Implementation:</strong></p>
+														<ul>
+															<li>Reorganized documentation around agent-readable topics, tasks, and decision paths</li>
+															<li>Mapped knowledge areas and skills so sub-agents can respond with relevant context</li>
+															<li>Improved findability across Jira and documentation spaces for operational questions</li>
+															<li>Created a scalable structure for adding new skills, use cases, and domain knowledge</li>
+														</ul>
+														<div class="project-stack"><span class="project-stack-label">Tech Stack</span><span class="skill-tag">Jira</span><span class="skill-tag">Rovo AI</span><span class="skill-tag">Confluence</span><span class="skill-tag">Knowledge Management</span><span class="skill-tag">Agent Design</span></div>
+														<p><strong>Impact:</strong> Faster access to trusted documentation, more consistent answers, and a stronger foundation for AI-supported operations</p>
+													</div>
+													<div class="project-panel-media">
+														<img loading="lazy" decoding="async" src="assets/images/rovo-knowledge-system.svg" alt="Rovo AI knowledge system with connected documentation agents" onerror="this.closest('.project-panel-media').remove()">
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="project-expander-item">
+										<div class="project-expander-header">
+											<h3><i class="fas fa-robot"></i> N8N Automation & Multi-Agent System</h3>
+											<span class="expander-icon">▼</span>
+										</div>
+										<div class="project-expander-content">
+											<div class="project-panel">
+												<div class="project-panel-row">
+													<div class="project-panel-text">
+														<p>Exploring multi-agent automation with N8N, focusing on how different AI agents collaborate through webhooks and JSON workflows. Built a self-hosted Docker-based server with complete infrastructure management.</p>
+														<p><strong>Technical Implementation:</strong></p>
+														<ul>
+															<li>Self-hosted Docker server with VPN configuration and backup automation</li>
+															<li>Agents exchange data and requests dynamically for collaborative workflows</li>
+															<li>Token optimization and advanced prompt design strategies</li>
+															<li>JavaScript-based logic for complex conditional routing and data transformation</li>
+															<li>PowerShell maintenance scripts for server management</li>
+														</ul>
+														<div class="project-stack"><span class="project-stack-label">Tech Stack</span><span class="skill-tag">N8N</span><span class="skill-tag">Docker</span><span class="skill-tag">Webhooks</span><span class="skill-tag">JavaScript</span><span class="skill-tag">PowerShell</span><span class="skill-tag">VPN</span><span class="skill-tag">REST APIs</span></div>
+														<p><strong>Learning:</strong> AI orchestration, workflow automation, containerization, and scalable automation architecture beyond BI</p>
+													</div>
+													<div class="project-panel-media">
+														<img loading="lazy" decoding="async" src="https://docs.n8n.io/images/courses/level-one/chapter-5/editor-completed-workflow.png" alt="N8N Workflow" onerror="this.closest('.project-panel-media').remove()">
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="project-expander-item">
+										<div class="project-expander-header">
+											<h3><i class="fas fa-brain"></i> Nomos AI – Predictive Collections Platform</h3>
+											<span class="expander-icon">▼</span>
+										</div>
+										<div class="project-expander-content">
+											<div class="project-panel">
+												<div class="project-panel-row">
+													<div class="project-panel-text">
+														<p>Designed and built Nomos AI, a proof of concept transforming debt-collection operations through machine learning and AI agents within Microsoft Fabric. The system uses a <strong>machine learning model</strong> to predict collection outcomes and trigger automated reminders via connected agents.</p>
+														<p><strong>End-to-End Development:</strong></p>
+														<ul>
+															<li>Connected data warehouse and modeled the dataset for ML training</li>
+															<li>Orchestrated AI flows and deployed them safely in Fabric</li>
+															<li>Balanced innovation with caution: gradual AI introduction, manual validation steps</li>
+															<li>Maintained stakeholder trust through constant communication</li>
+														</ul>
+														<p><strong>Role:</strong> Project lead and concept owner</p>
+														<div class="project-stack"><span class="project-stack-label">Tech Stack</span><span class="skill-tag">Microsoft Fabric</span><span class="skill-tag">Machine Learning</span><span class="skill-tag">Power Automate</span><span class="skill-tag">SQL Server</span><span class="skill-tag">AI Agents</span></div>
+														<p><strong>Impact:</strong> Reduced manual workload, faster reaction time on high-risk tenants, data-backed decisions</p>
+													</div>
+													<div class="project-panel-media">
+														<img loading="lazy" decoding="async" src="https://www.microsoft.com/en-us/microsoft-365/blog/wp-content/uploads/sites/2/2021/09/Power-Automate-Blog-Header.png" alt="Power Automate Flow" onerror="this.closest('.project-panel-media').remove()">
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<!-- Category: BI Governance & Enablement -->
+							<div class="projects-category">
+								<button type="button" class="projects-category-header" aria-expanded="false">
+									<i class="fas fa-sitemap category-icon"></i>
+									<span class="category-title">BI Governance & Enablement</span>
+									<span class="category-count">4</span>
+									<i class="fas fa-chevron-down category-chevron"></i>
+								</button>
+								<div class="projects-category-body">
+									<div class="project-expander-item">
+										<div class="project-expander-header">
+											<h3><i class="fas fa-graduation-cap"></i> Data Academy – Company-Wide BI Training Program</h3>
+											<span class="expander-icon">▼</span>
+										</div>
+										<div class="project-expander-content">
+											<div class="project-panel">
+												<div class="project-panel-row">
+													<div class="project-panel-text">
+														<p>Designed and launched a comprehensive data education platform at Mileway, transforming how 700+ users engage with BI tools and develop analytical skills.</p>
+														<p><strong>Program Components:</strong></p>
+														<ul>
+															<li><strong>Coffee & Learn:</strong> Weekly informal sessions covering Power BI tips, DAX best practices, and visualization techniques</li>
+															<li><strong>Champions League:</strong> Quarterly BI competitions with real business challenges, fostering innovation and community engagement</li>
+															<li><strong>Structured Workshops:</strong> Role-based training paths from beginner to advanced, covering the full BI stack</li>
+															<li><strong>Champions Network:</strong> Built Teams channel connecting power users across departments for peer support</li>
+														</ul>
+														<p><strong>Impact:</strong> Delivered workshops around Europe and put a structured transfer of knowledge in place, so BI know-how spreads across teams instead of staying with a few experts</p>
+													</div>
+													<div class="project-panel-media">
+														<img loading="lazy" decoding="async" src="https://learn.microsoft.com/en-us/power-bi/create-reports/media/service-dashboards/power-bi-dashboard2.png" alt="Power BI Dashboard" onerror="this.closest('.project-panel-media').remove()">
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="project-expander-item">
+										<div class="project-expander-header">
+											<h3><i class="fas fa-search"></i> Process Mining – Power BI Usage Analytics</h3>
+											<span class="expander-icon">▼</span>
+										</div>
+										<div class="project-expander-content">
+											<div class="project-panel">
+												<div class="project-panel-row">
+													<div class="project-panel-text">
+														<p>Developed process flow analysis to understand how users interact with Power BI reports, identifying bottlenecks and optimization opportunities.</p>
+														<p><strong>Approach:</strong></p>
+														<ul>
+															<li>Analyzed user navigation patterns and report usage data</li>
+															<li>Created visual process flows showing common user journeys</li>
+															<li>Identified underutilized features and confusing report layouts</li>
+															<li>Generated actionable insights to improve UX and report adoption</li>
+														</ul>
+														<p><strong>Impact:</strong> Optimized report design, improved user engagement</p>
+													</div>
+													<div class="project-panel-media">
+														<img loading="lazy" decoding="async" src="https://learn.microsoft.com/en-us/power-automate/media/process-mining-tutorial/process-map-dash.png" alt="Process Mining Dashboard" onerror="this.closest('.project-panel-media').remove()">
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="project-expander-item">
+										<div class="project-expander-header">
+											<h3><i class="fas fa-sitemap"></i> BI Governance & Architecture Framework</h3>
+											<span class="expander-icon">▼</span>
+										</div>
+										<div class="project-expander-content">
+											<div class="project-panel">
+												<div class="project-panel-row">
+													<div class="project-panel-text">
+														<p>Led the creation of the BI Governance and Architecture framework for <strong>25 departments across 10 regions</strong>, ensuring each team could access data securely and consistently. Worked with multiple domains (Finance, Tax, Marketing, Treasury, IT) to define ownership, RLS models, and access controls.</p>
+														<p><strong>Implementation:</strong></p>
+														<ul>
+															<li>Built Lucidchart diagrams and <strong>explainer videos</strong> visualizing data flow and role structure</li>
+															<li>Formed the base of the company's <strong>Data Academy initiative</strong></li>
+															<li>Enhanced with UC-based charts allowing automatic updates when platform/process evolves</li>
+															<li>Bridged technical architecture with business understanding</li>
+															<li>Collaborated on implementing it with <strong>Saviynt</strong> for a full IAM rollout across the company's tools</li>
+															<li>Contributed to the implementation of Microsoft skills and their promotion across the company</li>
+														</ul>
+														<p><strong>Impact:</strong> Made BI governance transparent, reduced confusion between teams, built trust in the data platform</p>
+														<div class="project-stack"><span class="project-stack-label">Tech Stack</span><span class="skill-tag">Lucidchart</span><span class="skill-tag">RLS modeling</span><span class="skill-tag">video production</span><span class="skill-tag">governance frameworks</span></div>
+													</div>
+													<div class="project-panel-media">
+														<img loading="lazy" decoding="async" src="https://d2slcw3kip6qmk.cloudfront.net/marketing/blog/2020Q2/data-governance-framework/data-governance-process-2.png" alt="Governance Framework" onerror="this.closest('.project-panel-media').remove()">
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="project-expander-item">
+										<div class="project-expander-header">
+											<h3><i class="fas fa-compass"></i> Power Apps Onboarding PoC</h3>
+											<span class="expander-icon">▼</span>
+										</div>
+										<div class="project-expander-content">
+											<div class="project-panel">
+												<div class="project-panel-row">
+													<div class="project-panel-text">
+														<p>Developed a proof of concept onboarding application in Power Apps to simplify and standardize the employee onboarding process. New joiners struggled to locate SharePoint links, internal tools, and configuration steps.</p>
+														<p><strong>Solution Design:</strong></p>
+														<ul>
+															<li>Guided workflow for each task: setting up access, uploading profile photo, completing mandatory steps</li>
+															<li>Clear and user-friendly interface built on Microsoft's templates</li>
+															<li>Customized workflow and design aligned with company needs</li>
+															<li>Manager visibility dashboard for completion tracking</li>
+														</ul>
+														<p><strong>Goal:</strong> Improve consistency, reduce delays, give managers visibility</p>													</div>
+													<div class="project-panel-media">
+														<img loading="lazy" decoding="async" src="https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/media/getting-started/homepage.png" alt="Power Apps Screenshot" onerror="this.closest('.project-panel-media').remove()">
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<!-- Category: Tableau & Teaching -->
+							<div class="projects-category">
+								<button type="button" class="projects-category-header" aria-expanded="false">
+									<i class="fas fa-chart-bar category-icon"></i>
+									<span class="category-title">Tableau & Teaching</span>
+									<span class="category-count">2</span>
+									<i class="fas fa-chevron-down category-chevron"></i>
+								</button>
+								<div class="projects-category-body">
+									<div class="project-expander-item">
+										<div class="project-expander-header">
+											<h3><i class="fas fa-chart-bar"></i> Interactive Tableau CV</h3>
+											<span class="expander-icon">▼</span>
+										</div>
+										<div class="project-expander-content">
+											<div class="project-panel">
+												<div class="project-panel-row">
+													<div class="project-panel-text">
+														<p>Designed an interactive CV dashboard in Tableau to turn professional experience into visual, dynamic data. Using Excel and Google Sheets as data sources, I built an <strong>automated system</strong> where each new experience or skill update appears instantly on the dashboard.</p>
+														<p><strong>Technical Implementation:</strong></p>
+														<ul>
+															<li>Calculated fields, timelines, and responsive layouts</li>
+															<li>Automated data refresh from Google Sheets for real-time updates</li>
+															<li>Coherent narrative balancing design and data accuracy</li>
+															<li>Data storytelling to make information engaging and understandable</li>
+														</ul>
+														<p><strong>Impact:</strong> Shared on LinkedIn and used in workshops, inspiring others to rethink self-presentation using their own data to tell a story of growth and impact</p>
+														<a href="https://public.tableau.com/app/profile/maxime.coron.dall.o/viz/CV_mcorondallo/CV" target="_blank" class="button primary">View CV</a>
+													</div>
+													<div class="project-panel-text">
+														<div class='tableauPlaceholder' id='viz1761844437134' style='position: relative'><noscript><a href='#'><img loading="lazy" decoding="async" alt='CV ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Re&#47;ResumeMaximeCORON-DALLODraft&#47;CV&#47;1_rss.png' style='border: none' /></a></noscript><object class='tableauViz'  style='display:none;'><param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /> <param name='embed_code_version' value='3' /> <param name='site_root' value='' /><param name='name' value='ResumeMaximeCORON-DALLODraft&#47;CV' /><param name='tabs' value='no' /><param name='toolbar' value='no' /><param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Re&#47;ResumeMaximeCORON-DALLODraft&#47;CV&#47;1.png' /> <param name='animate_transition' value='yes' /><param name='display_static_image' value='yes' /><param name='display_spinner' value='yes' /><param name='display_overlay' value='yes' /><param name='display_count' value='yes' /><param name='language' value='en-US' /></object></div>
+														<script type='text/javascript'>
+															var divElement = document.getElementById('viz1761844437134');
+															var vizElement = divElement.getElementsByTagName('object')[0];
+															if ( divElement.offsetWidth > 800 ) { vizElement.style.minWidth='420px';vizElement.style.maxWidth='1100px';vizElement.style.width='100%';vizElement.style.height='800px';} else if ( divElement.offsetWidth > 500 ) { vizElement.style.minWidth='420px';vizElement.style.maxWidth='1100px';vizElement.style.width='100%';vizElement.style.height='800px';} else { vizElement.style.width='100%';vizElement.style.height='1850px';}
+															var scriptElement = document.createElement('script');
+															scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+															vizElement.parentNode.insertBefore(scriptElement, vizElement);
+														</script>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="project-expander-item">
+										<div class="project-expander-header">
+											<h3><i class="fas fa-book"></i> Tableau Course with Éditions ENI</h3>
+											<span class="expander-icon">▼</span>
+										</div>
+										<div class="project-expander-content">
+											<div class="project-panel">
+												<div class="project-panel-row">
+													<div class="project-panel-text">
+														<p>Created a beginner-friendly Tableau course for Éditions ENI, one of France's major IT learning publishers. Designed the full learning path — from the first contact with data in Excel to publishing interactive dashboards on Tableau Server and Tableau Public.</p>
+														<p><strong>Course Development:</strong></p>
+														<ul>
+															<li>Recorded step-by-step video lessons in the studio explaining key BI concepts</li>
+															<li>Designed practical exercises and best practices for building first dashboards</li>
+															<li>One of the few comprehensive <strong>French-language Tableau courses</strong> at the time</li>
+															<li>Structured complete learning journey making complex analytical concepts approachable</li>
+														</ul>													</div>
+													<div class="project-panel-media">
+														<img loading="lazy" decoding="async" src="https://www.editions-eni.fr/Media/Eni/Couvertures/9782409033940-tableau-desktop_w250.jpg" alt="Tableau Book Cover" onerror="this.closest('.project-panel-media').remove()">
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<!-- Category: Personal & Hardware Projects -->
+							<div class="projects-category">
+								<button type="button" class="projects-category-header" aria-expanded="false">
+									<i class="fas fa-microchip category-icon"></i>
+									<span class="category-title">Personal & Hardware Projects</span>
+									<span class="category-count">3</span>
+									<i class="fas fa-chevron-down category-chevron"></i>
+								</button>
+								<div class="projects-category-body">
+									<div class="project-expander-item">
+										<div class="project-expander-header">
+											<h3><i class="fas fa-tablet-alt"></i> ESP32 Desk Controller – Spotify, Home Assistant, n8n &amp; To Do</h3>
+											<span class="expander-icon">▼</span>
+										</div>
+										<div class="project-expander-content">
+											<div class="project-panel">
+												<div class="project-panel-row">
+													<div class="project-panel-text">
+														<p>A small desk screen (CrowPanel Advance 3.5", ESP32-S3, 480x320 touch) that sits below my laptop. It controls Spotify and works as a mini control panel for my home automation stack. Version 1 focuses on Spotify, with more views planned.</p>
+														<p><strong>Design:</strong></p>
+														<ul>
+															<li>7 UI mockups built in Claude Design at the real screen resolution: Spotify now playing, Home launcher (2x2 grid), n8n workflows, Home Assistant devices, Microsoft To Do, plus "nothing playing" and "offline" states</li>
+															<li>Grey "liquid glass" style with large faded watermark titles, press feedback only (no animations), a sleep/wake toggle, a persistent mini play/next control on every page and a star button to save a song</li>
+															<li>To Do list with scrolling and a separate "Completed" section</li>
+														</ul>
+														<p><strong>Architecture:</strong></p>
+														<ul>
+															<li>Spotify: ESP32 → n8n → Home Assistant → Spotify, with n8n there only to resize the album art for the small screen</li>
+															<li>To Do and Home Assistant devices: the ESP32 talks to Home Assistant directly, since it is plain text</li>
+															<li>Microsoft To Do connected to Home Assistant through HACS (Entra ID app registration, OAuth), so the lists appear as native to-do entities</li>
+															<li>HTTP polling for version 1 (not MQTT), firmware in ESP-IDF with LVGL</li>
+														</ul>
+														<p><strong>Design review against the hardware:</strong> I checked the mockups against the chip's limits and changed the design: touch buttons enlarged to a safe fingertip size, fonts cut from 13 variants to 4 to save memory, backgrounds and watermarks pre-rendered as images because live blur is not possible, and network calls kept from blocking the screen, with button actions confirmed by the server rather than just shown locally.</p>
+														<p><strong>Research and process:</strong> I compared my approach with ESPHome + LVGL, openHASP and existing Spotify-on-ESP32 projects to choose between ESP-IDF and ESPHome. Claude Code did the hands-on work: a ready-made brief to build the n8n flows, and a hardware bring-up plan that checks the real state of my Mac (port, ESP-IDF, example code, demo flash) before each step.</p>
+														<p><strong>Status:</strong> UI design, architecture, hardware review and the To Do integration in Home Assistant are done. Hardware bring-up (the board has arrived) and the n8n Spotify flows are in progress. Next: turn the mockups into LVGL screens and connect them to the n8n and Home Assistant endpoints.</p>
+														<div class="project-stack"><span class="project-stack-label">Tech Stack</span><span class="skill-tag">ESP32-S3</span><span class="skill-tag">ESP-IDF</span><span class="skill-tag">LVGL</span><span class="skill-tag">n8n</span><span class="skill-tag">Home Assistant</span><span class="skill-tag">Spotify</span><span class="skill-tag">Microsoft To Do</span><span class="skill-tag">Claude Code</span></div>
+													</div>
+													<div class="project-panel-media">
+														<img src="assets/images/desk-controller.jpg" alt="Personal Desk Controller: a 3.5 inch touchscreen showing a home launcher for Spotify, Home Assistant, n8n and To Do" loading="lazy" onerror="this.closest('.project-panel-media').remove()">
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="project-expander-item">
+										<div class="project-expander-header">
+											<h3><i class="fas fa-home"></i> Smart Home Automation – Home Assistant</h3>
+											<span class="expander-icon">▼</span>
+										</div>
+										<div class="project-expander-content">
+											<div class="project-panel">
+												<div class="project-panel-row">
+													<div class="project-panel-text">
+														<p>Built a comprehensive home automation system using Home Assistant, integrating multiple IoT devices and creating intelligent automation workflows for energy efficiency and convenience.</p>
+														<p><strong>Key Features:</strong></p>
+														<ul>
+															<li>Automated lighting based on presence detection and time of day</li>
+															<li>Climate control optimization with temperature/humidity sensors</li>
+															<li>Energy monitoring and usage analytics dashboard</li>
+															<li>Voice control integration with Google Assistant</li>
+															<li>Custom automation scripts using YAML configurations</li>
+														</ul>
+														<div class="project-stack"><span class="project-stack-label">Tech Stack</span><span class="skill-tag">Home Assistant</span><span class="skill-tag">MQTT</span><span class="skill-tag">ESPHome</span><span class="skill-tag">Zigbee</span><span class="skill-tag">Docker</span></div>
+														<p><strong>Impact:</strong> 30% reduction in energy consumption, seamless smart home experience</p>
+													</div>
+													<div class="project-panel-media">
+														<img loading="lazy" decoding="async" src="https://www.home-assistant.io/images/blog/2024-03-dashboard/dashboard-hero.png" alt="Home Assistant Dashboard" onerror="this.closest('.project-panel-media').remove()">
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="project-expander-item">
+										<div class="project-expander-header">
+											<h3><i class="fas fa-sun"></i> Sunrise Alarm Clock – MicroPython & Raspberry Pi</h3>
+											<span class="expander-icon">▼</span>
+										</div>
+										<div class="project-expander-content">
+											<div class="project-panel">
+												<div class="project-panel-row">
+													<div class="project-panel-text">
+														<p>Built from scratch using a Raspberry Pi Pico W and MicroPython, this custom sunrise LED alarm simulates a natural sunrise, gradually brightening 30 minutes before the alarm rings for a calm, energy-efficient wake-up experience.</p>
+														<p><strong>Learning Journey:</strong></p>
+														<ul>
+															<li>Pushed outside comfort zone into electronics, microcontrollers, and hardware programming</li>
+															<li>Handled everything from wiring to scripting without external support</li>
+															<li>Learned fast through experimentation and iteration</li>
+															<li>Plan to open-source the project and integrate with automation systems</li>
+														</ul>
+														<div class="project-stack"><span class="project-stack-label">Tech Stack</span><span class="skill-tag">Raspberry Pi Pico W</span><span class="skill-tag">MicroPython</span><span class="skill-tag">WS2812B LED strips</span><span class="skill-tag">GPIO</span></div>
+														<p><em>Demonstrates curiosity, resilience, and cross-disciplinary problem-solving</em></p>
+													</div>
+													<div class="project-panel-media">
+														<img loading="lazy" decoding="async" src="https://projects-static.raspberrypi.org/projects/get-started-pico-w/c042316dfa248ec9593dff2113be6bc3fb56c6d8/en/images/pico-w-single.png" alt="Raspberry Pi Pico W" onerror="this.closest('.project-panel-media').remove()">
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+
+								</div>
+						</article>
+
 						<article id="story" class="scroll-reveal">
-							<p class="section-eyebrow">01 — My Story</p>
-							<h2 class="major">My Story</h2>
+							<p class="section-eyebrow">03 — About me</p>
+							<h2 class="major">About me</h2>
 
 							<div class="story-header">
 								<div class="story-portrait">
-									<img src="assets/images/maxime-portrait.jpg" alt="Portrait of Maxime Coron-Dall'O">
+									<img loading="lazy" decoding="async" src="assets/images/maxime-portrait.jpg" alt="Portrait of Maxime Coron-Dall'O">
 								</div>
 
 								<!-- Introduction -->
 								<div class="story-intro scroll-reveal-delay-1">
-									<p>From media planner in Paris to Chapter Lead in Amsterdam, I've spent a decade transforming how organizations use data to drive decisions. <strong>Managing 700+ BI users, processing 30M+ row datasets, building predictive AI systems, and creating data academies</strong> - here's my journey through enterprise BI, advanced analytics, and enablement at scale.</p>
-									<p>Born in Provence, raised in Paris, worked across Europe. Now based in Amsterdam, where I combine my passion for data, technology, and empowering teams to unlock their analytical potential.</p>
+									<p>I help people connect their ideas to their data. In ten years I went from media planner in Paris to leading Business Intelligence in Amsterdam: <strong>700+ BI users, 30M+ row datasets, a data academy across Europe, and an AI system that won my company's AI Challenge.</strong></p>
+									<p>Born in Provence, raised in Paris, worked across Europe, now based in Amsterdam. Outside of work you will find me cooking, DJing, travelling solo, training, tinkering with my home lab or at a tech meetup.</p>
 								</div>
 							</div>
 
@@ -517,79 +954,9 @@
 								</div>
 							</div>
 
-							<!-- Core Expertise -->
-							<div id="core-expertise" class="core-expertise scroll-reveal-delay-2">
-								<h3>Core Expertise</h3>
-								<div class="expertise-grid">
-									<div class="expertise-item">
-										<span class="expertise-icon">
-											<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-												<line x1="12" y1="20" x2="12" y2="10"></line>
-												<line x1="18" y1="20" x2="18" y2="4"></line>
-												<line x1="6" y1="20" x2="6" y2="16"></line>
-											</svg>
-										</span>
-										<h4>Visualization & BI</h4>
-										<p>Power BI, Tableau, DAX, dashboards, data modeling</p>
-									</div>
-									<div class="expertise-item">
-										<span class="expertise-icon">
-											<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-												<path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path>
-											</svg>
-										</span>
-										<h4>Cloud & Platform</h4>
-										<p>Microsoft Fabric, Databricks, Azure, Lakehouse architecture, Spark, data pipelines</p>
-									</div>
-									<div class="expertise-item">
-										<span class="expertise-icon">
-											<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-												<circle cx="12" cy="12" r="3"></circle>
-												<path d="M12 1v6m0 6v6m8.66-16.66l-4.24 4.24m-4.24 4.24l-4.24 4.24M23 12h-6m-6 0H5m16.66 8.66l-4.24-4.24m-4.24-4.24l-4.24-4.24"></path>
-											</svg>
-										</span>
-										<h4>Data Processing</h4>
-										<p>SQL Server, Alteryx, Power Query, ETL, data transformation</p>
-									</div>
-									<div class="expertise-item">
-										<span class="expertise-icon">
-											<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-												<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-												<path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-											</svg>
-										</span>
-										<h4>Governance & Enablement</h4>
-										<p>Role-based access (Entra ID, RLS), security policies, Confluence documentation, Champions network, training programs</p>
-									</div>
-									<div class="expertise-item">
-										<span class="expertise-icon">
-											<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-												<rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
-												<path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-												<circle cx="9" cy="11" r="1"></circle>
-												<circle cx="15" cy="11" r="1"></circle>
-												<path d="M9 14.5c.5.5 1.5 1 3 1s2.5-.5 3-1"></path>
-											</svg>
-										</span>
-										<h4>AI & Automation</h4>
-										<p>AI agents, Copilot Studio, Power Automate, n8n, intelligent reminders, email automation, predictive modeling (Nomos AI, Process Mining)</p>
-									</div>
-									<div class="expertise-item">
-										<span class="expertise-icon">
-											<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-												<path d="M2 12h20M2 12l4 4m-4-4l4-4m16 4l-4 4m4-4l-4-4M4 8h16M4 16h16"></path>
-												<rect x="6" y="10" width="12" height="4" rx="1"></rect>
-											</svg>
-										</span>
-										<h4>DevOps & Integration</h4>
-										<p>Docker, Raspberry Pi hosting, Git, PowerShell, deployment pipelines, environment management (Dev/UAT/Prod), on-premise to cloud integration</p>
-									</div>
-								</div>
-							</div>
-
-							<!-- Beyond work -->
+							<!-- Outside of work (merged into About me) -->
 							<div id="beyond-work" class="core-expertise scroll-reveal-delay-3">
-								<h3>Beyond Work</h3>
+								<h3>Outside of work</h3>
 								<div class="beyond-work-grid">
 									<div class="beyond-work-item">
 										<span class="expertise-icon"><i class="fas fa-utensils"></i></span>
@@ -625,440 +992,7 @@
 							</div>
 						</article>
 
-							<article class="scroll-reveal" id="projects">
-								<p class="section-eyebrow">02 — Projects</p>
-								<h2 class="major">Projects</h2>
-
-								<!-- Project Expanders -->
-								<div class="projects-expander-container">
-							<!-- Category: AI & Automation -->
-							<div class="projects-category expanded">
-								<button type="button" class="projects-category-header" aria-expanded="true">
-									<i class="fas fa-robot category-icon"></i>
-									<span class="category-title">AI & Automation</span>
-									<span class="category-count">4</span>
-									<i class="fas fa-chevron-down category-chevron"></i>
-								</button>
-								<div class="projects-category-body">
-									<div class="project-expander-item">
-										<div class="project-expander-header">
-											<h3><i class="fas fa-database"></i> Databricks Genie & Warehouse Migration</h3>
-											<span class="expander-icon">▼</span>
-										</div>
-										<div class="project-expander-content">
-											<div class="project-panel">
-												<div class="project-panel-row">
-													<div class="project-panel-text">
-														<p>I'm working hands-on with Databricks Genie at Mileway, as part of the move from our existing data warehouse to Databricks.</p>
-														<ul>
-															<li>Managing Databricks workspaces and notebooks</li>
-															<li>Drafting the migration plan from the existing data warehouse to Databricks</li>
-															<li>Developing skills for Databricks Genie</li>
-														</ul>
-														<div class="project-stack"><span class="project-stack-label">Tech Stack</span><span class="skill-tag">Databricks</span><span class="skill-tag">Databricks Genie</span><span class="skill-tag">Notebooks</span><span class="skill-tag">SQL</span></div>
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
-									<div class="project-expander-item">
-										<div class="project-expander-header">
-											<h3><i class="fas fa-network-wired"></i> Jira & Rovo AI Documentation Knowledge System</h3>
-											<span class="expander-icon">▼</span>
-										</div>
-										<div class="project-expander-content">
-											<div class="project-panel">
-												<div class="project-panel-row">
-													<div class="project-panel-text">
-														<p>Reshaped internal documentation so a Rovo AI agent and its sub-agents can browse, retrieve, and apply the right knowledge depending on the request. The project turns static Jira and documentation content into a structured knowledge base with clearer ownership, skills, and routing logic for agent-assisted work.</p>
-														<p><strong>Implementation:</strong></p>
-														<ul>
-															<li>Reorganized documentation around agent-readable topics, tasks, and decision paths</li>
-															<li>Mapped knowledge areas and skills so sub-agents can respond with relevant context</li>
-															<li>Improved findability across Jira and documentation spaces for operational questions</li>
-															<li>Created a scalable structure for adding new skills, use cases, and domain knowledge</li>
-														</ul>
-														<div class="project-stack"><span class="project-stack-label">Tech Stack</span><span class="skill-tag">Jira</span><span class="skill-tag">Rovo AI</span><span class="skill-tag">Confluence</span><span class="skill-tag">Knowledge Management</span><span class="skill-tag">Agent Design</span></div>
-														<p><strong>Impact:</strong> Faster access to trusted documentation, more consistent answers, and a stronger foundation for AI-supported operations</p>
-													</div>
-													<div class="project-panel-media">
-														<img src="assets/images/rovo-knowledge-system.svg" alt="Rovo AI knowledge system with connected documentation agents" onerror="this.closest('.project-panel-media').remove()">
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
-									<div class="project-expander-item">
-										<div class="project-expander-header">
-											<h3><i class="fas fa-robot"></i> N8N Automation & Multi-Agent System</h3>
-											<span class="expander-icon">▼</span>
-										</div>
-										<div class="project-expander-content">
-											<div class="project-panel">
-												<div class="project-panel-row">
-													<div class="project-panel-text">
-														<p>Exploring multi-agent automation with N8N, focusing on how different AI agents collaborate through webhooks and JSON workflows. Built a self-hosted Docker-based server with complete infrastructure management.</p>
-														<p><strong>Technical Implementation:</strong></p>
-														<ul>
-															<li>Self-hosted Docker server with VPN configuration and backup automation</li>
-															<li>Agents exchange data and requests dynamically for collaborative workflows</li>
-															<li>Token optimization and advanced prompt design strategies</li>
-															<li>JavaScript-based logic for complex conditional routing and data transformation</li>
-															<li>PowerShell maintenance scripts for server management</li>
-														</ul>
-														<div class="project-stack"><span class="project-stack-label">Tech Stack</span><span class="skill-tag">N8N</span><span class="skill-tag">Docker</span><span class="skill-tag">Webhooks</span><span class="skill-tag">JavaScript</span><span class="skill-tag">PowerShell</span><span class="skill-tag">VPN</span><span class="skill-tag">REST APIs</span></div>
-														<p><strong>Learning:</strong> AI orchestration, workflow automation, containerization, and scalable automation architecture beyond BI</p>
-													</div>
-													<div class="project-panel-media">
-														<img src="https://docs.n8n.io/images/courses/level-one/chapter-5/editor-completed-workflow.png" alt="N8N Workflow" onerror="this.closest('.project-panel-media').remove()">
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
-									<div class="project-expander-item">
-										<div class="project-expander-header">
-											<h3><i class="fas fa-brain"></i> Nomos AI – Predictive Collections Platform</h3>
-											<span class="expander-icon">▼</span>
-										</div>
-										<div class="project-expander-content">
-											<div class="project-panel">
-												<div class="project-panel-row">
-													<div class="project-panel-text">
-														<p>Designed and built Nomos AI, a proof of concept transforming debt-collection operations through machine learning and AI agents within Microsoft Fabric. The system uses a <strong>machine learning model</strong> to predict collection outcomes and trigger automated reminders via connected agents.</p>
-														<p><strong>End-to-End Development:</strong></p>
-														<ul>
-															<li>Connected data warehouse and modeled the dataset for ML training</li>
-															<li>Orchestrated AI flows and deployed them safely in Fabric</li>
-															<li>Balanced innovation with caution: gradual AI introduction, manual validation steps</li>
-															<li>Maintained stakeholder trust through constant communication</li>
-														</ul>
-														<p><strong>Role:</strong> Project lead and concept owner</p>
-														<div class="project-stack"><span class="project-stack-label">Tech Stack</span><span class="skill-tag">Microsoft Fabric</span><span class="skill-tag">Machine Learning</span><span class="skill-tag">Power Automate</span><span class="skill-tag">SQL Server</span><span class="skill-tag">AI Agents</span></div>
-														<p><strong>Impact:</strong> Reduced manual workload, faster reaction time on high-risk tenants, data-backed decisions</p>
-													</div>
-													<div class="project-panel-media">
-														<img src="https://www.microsoft.com/en-us/microsoft-365/blog/wp-content/uploads/sites/2/2021/09/Power-Automate-Blog-Header.png" alt="Power Automate Flow" onerror="this.closest('.project-panel-media').remove()">
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
-								</div>
-							</div>
-
-							<!-- Category: BI Governance & Enablement -->
-							<div class="projects-category">
-								<button type="button" class="projects-category-header" aria-expanded="false">
-									<i class="fas fa-sitemap category-icon"></i>
-									<span class="category-title">BI Governance & Enablement</span>
-									<span class="category-count">4</span>
-									<i class="fas fa-chevron-down category-chevron"></i>
-								</button>
-								<div class="projects-category-body">
-									<div class="project-expander-item">
-										<div class="project-expander-header">
-											<h3><i class="fas fa-graduation-cap"></i> Data Academy – Company-Wide BI Training Program</h3>
-											<span class="expander-icon">▼</span>
-										</div>
-										<div class="project-expander-content">
-											<div class="project-panel">
-												<div class="project-panel-row">
-													<div class="project-panel-text">
-														<p>Designed and launched a comprehensive data education platform at Mileway, transforming how 700+ users engage with BI tools and develop analytical skills.</p>
-														<p><strong>Program Components:</strong></p>
-														<ul>
-															<li><strong>Coffee & Learn:</strong> Weekly informal sessions covering Power BI tips, DAX best practices, and visualization techniques</li>
-															<li><strong>Champions League:</strong> Quarterly BI competitions with real business challenges, fostering innovation and community engagement</li>
-															<li><strong>Structured Workshops:</strong> Role-based training paths from beginner to advanced, covering the full BI stack</li>
-															<li><strong>Champions Network:</strong> Built Teams channel connecting power users across departments for peer support</li>
-														</ul>
-														<p><strong>Impact:</strong> Delivered workshops around Europe and put a structured transfer of knowledge in place, so BI know-how spreads across teams instead of staying with a few experts</p>
-													</div>
-													<div class="project-panel-media">
-														<img src="https://learn.microsoft.com/en-us/power-bi/create-reports/media/service-dashboards/power-bi-dashboard2.png" alt="Power BI Dashboard" onerror="this.closest('.project-panel-media').remove()">
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
-									<div class="project-expander-item">
-										<div class="project-expander-header">
-											<h3><i class="fas fa-search"></i> Process Mining – Power BI Usage Analytics</h3>
-											<span class="expander-icon">▼</span>
-										</div>
-										<div class="project-expander-content">
-											<div class="project-panel">
-												<div class="project-panel-row">
-													<div class="project-panel-text">
-														<p>Developed process flow analysis to understand how users interact with Power BI reports, identifying bottlenecks and optimization opportunities.</p>
-														<p><strong>Approach:</strong></p>
-														<ul>
-															<li>Analyzed user navigation patterns and report usage data</li>
-															<li>Created visual process flows showing common user journeys</li>
-															<li>Identified underutilized features and confusing report layouts</li>
-															<li>Generated actionable insights to improve UX and report adoption</li>
-														</ul>
-														<p><strong>Impact:</strong> Optimized report design, improved user engagement</p>
-													</div>
-													<div class="project-panel-media">
-														<img src="https://learn.microsoft.com/en-us/power-automate/media/process-mining-tutorial/process-map-dash.png" alt="Process Mining Dashboard" onerror="this.closest('.project-panel-media').remove()">
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
-									<div class="project-expander-item">
-										<div class="project-expander-header">
-											<h3><i class="fas fa-sitemap"></i> BI Governance & Architecture Framework</h3>
-											<span class="expander-icon">▼</span>
-										</div>
-										<div class="project-expander-content">
-											<div class="project-panel">
-												<div class="project-panel-row">
-													<div class="project-panel-text">
-														<p>Led the creation of the BI Governance and Architecture framework for <strong>25 departments across 10 regions</strong>, ensuring each team could access data securely and consistently. Worked with multiple domains (Finance, Tax, Marketing, Treasury, IT) to define ownership, RLS models, and access controls.</p>
-														<p><strong>Implementation:</strong></p>
-														<ul>
-															<li>Built Lucidchart diagrams and <strong>explainer videos</strong> visualizing data flow and role structure</li>
-															<li>Formed the base of the company's <strong>Data Academy initiative</strong></li>
-															<li>Enhanced with UC-based charts allowing automatic updates when platform/process evolves</li>
-															<li>Bridged technical architecture with business understanding</li>
-															<li>Collaborated on implementing it with <strong>Saviynt</strong> for a full IAM rollout across the company's tools</li>
-															<li>Contributed to the implementation of Microsoft skills and their promotion across the company</li>
-														</ul>
-														<p><strong>Impact:</strong> Made BI governance transparent, reduced confusion between teams, built trust in the data platform</p>
-														<div class="project-stack"><span class="project-stack-label">Tech Stack</span><span class="skill-tag">Lucidchart</span><span class="skill-tag">RLS modeling</span><span class="skill-tag">video production</span><span class="skill-tag">governance frameworks</span></div>
-													</div>
-													<div class="project-panel-media">
-														<img src="https://d2slcw3kip6qmk.cloudfront.net/marketing/blog/2020Q2/data-governance-framework/data-governance-process-2.png" alt="Governance Framework" onerror="this.closest('.project-panel-media').remove()">
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
-									<div class="project-expander-item">
-										<div class="project-expander-header">
-											<h3><i class="fas fa-compass"></i> Power Apps Onboarding PoC</h3>
-											<span class="expander-icon">▼</span>
-										</div>
-										<div class="project-expander-content">
-											<div class="project-panel">
-												<div class="project-panel-row">
-													<div class="project-panel-text">
-														<p>Developed a proof of concept onboarding application in Power Apps to simplify and standardize the employee onboarding process. New joiners struggled to locate SharePoint links, internal tools, and configuration steps.</p>
-														<p><strong>Solution Design:</strong></p>
-														<ul>
-															<li>Guided workflow for each task: setting up access, uploading profile photo, completing mandatory steps</li>
-															<li>Clear and user-friendly interface built on Microsoft's templates</li>
-															<li>Customized workflow and design aligned with company needs</li>
-															<li>Manager visibility dashboard for completion tracking</li>
-														</ul>
-														<p><strong>Goal:</strong> Improve consistency, reduce delays, give managers visibility</p>													</div>
-													<div class="project-panel-media">
-														<img src="https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/media/getting-started/homepage.png" alt="Power Apps Screenshot" onerror="this.closest('.project-panel-media').remove()">
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
-								</div>
-							</div>
-
-							<!-- Category: Tableau & Teaching -->
-							<div class="projects-category">
-								<button type="button" class="projects-category-header" aria-expanded="false">
-									<i class="fas fa-chart-bar category-icon"></i>
-									<span class="category-title">Tableau & Teaching</span>
-									<span class="category-count">2</span>
-									<i class="fas fa-chevron-down category-chevron"></i>
-								</button>
-								<div class="projects-category-body">
-									<div class="project-expander-item">
-										<div class="project-expander-header">
-											<h3><i class="fas fa-chart-bar"></i> Interactive Tableau CV</h3>
-											<span class="expander-icon">▼</span>
-										</div>
-										<div class="project-expander-content">
-											<div class="project-panel">
-												<div class="project-panel-row">
-													<div class="project-panel-text">
-														<p>Designed an interactive CV dashboard in Tableau to turn professional experience into visual, dynamic data. Using Excel and Google Sheets as data sources, I built an <strong>automated system</strong> where each new experience or skill update appears instantly on the dashboard.</p>
-														<p><strong>Technical Implementation:</strong></p>
-														<ul>
-															<li>Calculated fields, timelines, and responsive layouts</li>
-															<li>Automated data refresh from Google Sheets for real-time updates</li>
-															<li>Coherent narrative balancing design and data accuracy</li>
-															<li>Data storytelling to make information engaging and understandable</li>
-														</ul>
-														<p><strong>Impact:</strong> Shared on LinkedIn and used in workshops, inspiring others to rethink self-presentation using their own data to tell a story of growth and impact</p>
-														<a href="https://public.tableau.com/app/profile/maxime.coron.dall.o/viz/CV_mcorondallo/CV" target="_blank" class="button primary">View CV</a>
-													</div>
-													<div class="project-panel-text">
-														<div class='tableauPlaceholder' id='viz1761844437134' style='position: relative'><noscript><a href='#'><img alt='CV ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Re&#47;ResumeMaximeCORON-DALLODraft&#47;CV&#47;1_rss.png' style='border: none' /></a></noscript><object class='tableauViz'  style='display:none;'><param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /> <param name='embed_code_version' value='3' /> <param name='site_root' value='' /><param name='name' value='ResumeMaximeCORON-DALLODraft&#47;CV' /><param name='tabs' value='no' /><param name='toolbar' value='no' /><param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Re&#47;ResumeMaximeCORON-DALLODraft&#47;CV&#47;1.png' /> <param name='animate_transition' value='yes' /><param name='display_static_image' value='yes' /><param name='display_spinner' value='yes' /><param name='display_overlay' value='yes' /><param name='display_count' value='yes' /><param name='language' value='en-US' /></object></div>
-														<script type='text/javascript'>
-															var divElement = document.getElementById('viz1761844437134');
-															var vizElement = divElement.getElementsByTagName('object')[0];
-															if ( divElement.offsetWidth > 800 ) { vizElement.style.minWidth='420px';vizElement.style.maxWidth='1100px';vizElement.style.width='100%';vizElement.style.height='800px';} else if ( divElement.offsetWidth > 500 ) { vizElement.style.minWidth='420px';vizElement.style.maxWidth='1100px';vizElement.style.width='100%';vizElement.style.height='800px';} else { vizElement.style.width='100%';vizElement.style.height='1850px';}
-															var scriptElement = document.createElement('script');
-															scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
-															vizElement.parentNode.insertBefore(scriptElement, vizElement);
-														</script>
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
-									<div class="project-expander-item">
-										<div class="project-expander-header">
-											<h3><i class="fas fa-book"></i> Tableau Course with Éditions ENI</h3>
-											<span class="expander-icon">▼</span>
-										</div>
-										<div class="project-expander-content">
-											<div class="project-panel">
-												<div class="project-panel-row">
-													<div class="project-panel-text">
-														<p>Created a beginner-friendly Tableau course for Éditions ENI, one of France's major IT learning publishers. Designed the full learning path — from the first contact with data in Excel to publishing interactive dashboards on Tableau Server and Tableau Public.</p>
-														<p><strong>Course Development:</strong></p>
-														<ul>
-															<li>Recorded step-by-step video lessons in the studio explaining key BI concepts</li>
-															<li>Designed practical exercises and best practices for building first dashboards</li>
-															<li>One of the few comprehensive <strong>French-language Tableau courses</strong> at the time</li>
-															<li>Structured complete learning journey making complex analytical concepts approachable</li>
-														</ul>													</div>
-													<div class="project-panel-media">
-														<img src="https://www.editions-eni.fr/Media/Eni/Couvertures/9782409033940-tableau-desktop_w250.jpg" alt="Tableau Book Cover" onerror="this.closest('.project-panel-media').remove()">
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
-								</div>
-							</div>
-
-							<!-- Category: Personal & Hardware Projects -->
-							<div class="projects-category">
-								<button type="button" class="projects-category-header" aria-expanded="false">
-									<i class="fas fa-microchip category-icon"></i>
-									<span class="category-title">Personal & Hardware Projects</span>
-									<span class="category-count">3</span>
-									<i class="fas fa-chevron-down category-chevron"></i>
-								</button>
-								<div class="projects-category-body">
-									<div class="project-expander-item">
-										<div class="project-expander-header">
-											<h3><i class="fas fa-tablet-alt"></i> ESP32 Desk Controller – Spotify, Home Assistant, n8n &amp; To Do</h3>
-											<span class="expander-icon">▼</span>
-										</div>
-										<div class="project-expander-content">
-											<div class="project-panel">
-												<div class="project-panel-row">
-													<div class="project-panel-text">
-														<p>A small desk screen (CrowPanel Advance 3.5", ESP32-S3, 480x320 touch) that sits below my laptop. It controls Spotify and works as a mini control panel for my home automation stack. Version 1 focuses on Spotify, with more views planned.</p>
-														<p><strong>Design:</strong></p>
-														<ul>
-															<li>7 UI mockups built in Claude Design at the real screen resolution: Spotify now playing, Home launcher (2x2 grid), n8n workflows, Home Assistant devices, Microsoft To Do, plus "nothing playing" and "offline" states</li>
-															<li>Grey "liquid glass" style with large faded watermark titles, press feedback only (no animations), a sleep/wake toggle, a persistent mini play/next control on every page and a star button to save a song</li>
-															<li>To Do list with scrolling and a separate "Completed" section</li>
-														</ul>
-														<p><strong>Architecture:</strong></p>
-														<ul>
-															<li>Spotify: ESP32 → n8n → Home Assistant → Spotify, with n8n there only to resize the album art for the small screen</li>
-															<li>To Do and Home Assistant devices: the ESP32 talks to Home Assistant directly, since it is plain text</li>
-															<li>Microsoft To Do connected to Home Assistant through HACS (Entra ID app registration, OAuth), so the lists appear as native to-do entities</li>
-															<li>HTTP polling for version 1 (not MQTT), firmware in ESP-IDF with LVGL</li>
-														</ul>
-														<p><strong>Design review against the hardware:</strong> I checked the mockups against the chip's limits and changed the design: touch buttons enlarged to a safe fingertip size, fonts cut from 13 variants to 4 to save memory, backgrounds and watermarks pre-rendered as images because live blur is not possible, and network calls kept from blocking the screen, with button actions confirmed by the server rather than just shown locally.</p>
-														<p><strong>Research and process:</strong> I compared my approach with ESPHome + LVGL, openHASP and existing Spotify-on-ESP32 projects to choose between ESP-IDF and ESPHome. Claude Code did the hands-on work: a ready-made brief to build the n8n flows, and a hardware bring-up plan that checks the real state of my Mac (port, ESP-IDF, example code, demo flash) before each step.</p>
-														<p><strong>Status:</strong> UI design, architecture, hardware review and the To Do integration in Home Assistant are done. Hardware bring-up (the board has arrived) and the n8n Spotify flows are in progress. Next: turn the mockups into LVGL screens and connect them to the n8n and Home Assistant endpoints.</p>
-														<div class="project-stack"><span class="project-stack-label">Tech Stack</span><span class="skill-tag">ESP32-S3</span><span class="skill-tag">ESP-IDF</span><span class="skill-tag">LVGL</span><span class="skill-tag">n8n</span><span class="skill-tag">Home Assistant</span><span class="skill-tag">Spotify</span><span class="skill-tag">Microsoft To Do</span><span class="skill-tag">Claude Code</span></div>
-													</div>
-													<div class="project-panel-media">
-														<img src="assets/images/desk-controller.jpg" alt="Personal Desk Controller: a 3.5 inch touchscreen showing a home launcher for Spotify, Home Assistant, n8n and To Do" loading="lazy" onerror="this.closest('.project-panel-media').remove()">
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
-									<div class="project-expander-item">
-										<div class="project-expander-header">
-											<h3><i class="fas fa-home"></i> Smart Home Automation – Home Assistant</h3>
-											<span class="expander-icon">▼</span>
-										</div>
-										<div class="project-expander-content">
-											<div class="project-panel">
-												<div class="project-panel-row">
-													<div class="project-panel-text">
-														<p>Built a comprehensive home automation system using Home Assistant, integrating multiple IoT devices and creating intelligent automation workflows for energy efficiency and convenience.</p>
-														<p><strong>Key Features:</strong></p>
-														<ul>
-															<li>Automated lighting based on presence detection and time of day</li>
-															<li>Climate control optimization with temperature/humidity sensors</li>
-															<li>Energy monitoring and usage analytics dashboard</li>
-															<li>Voice control integration with Google Assistant</li>
-															<li>Custom automation scripts using YAML configurations</li>
-														</ul>
-														<div class="project-stack"><span class="project-stack-label">Tech Stack</span><span class="skill-tag">Home Assistant</span><span class="skill-tag">MQTT</span><span class="skill-tag">ESPHome</span><span class="skill-tag">Zigbee</span><span class="skill-tag">Docker</span></div>
-														<p><strong>Impact:</strong> 30% reduction in energy consumption, seamless smart home experience</p>
-													</div>
-													<div class="project-panel-media">
-														<img src="https://www.home-assistant.io/images/blog/2024-03-dashboard/dashboard-hero.png" alt="Home Assistant Dashboard" onerror="this.closest('.project-panel-media').remove()">
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
-									<div class="project-expander-item">
-										<div class="project-expander-header">
-											<h3><i class="fas fa-sun"></i> Sunrise Alarm Clock – MicroPython & Raspberry Pi</h3>
-											<span class="expander-icon">▼</span>
-										</div>
-										<div class="project-expander-content">
-											<div class="project-panel">
-												<div class="project-panel-row">
-													<div class="project-panel-text">
-														<p>Built from scratch using a Raspberry Pi Pico W and MicroPython, this custom sunrise LED alarm simulates a natural sunrise, gradually brightening 30 minutes before the alarm rings for a calm, energy-efficient wake-up experience.</p>
-														<p><strong>Learning Journey:</strong></p>
-														<ul>
-															<li>Pushed outside comfort zone into electronics, microcontrollers, and hardware programming</li>
-															<li>Handled everything from wiring to scripting without external support</li>
-															<li>Learned fast through experimentation and iteration</li>
-															<li>Plan to open-source the project and integrate with automation systems</li>
-														</ul>
-														<div class="project-stack"><span class="project-stack-label">Tech Stack</span><span class="skill-tag">Raspberry Pi Pico W</span><span class="skill-tag">MicroPython</span><span class="skill-tag">WS2812B LED strips</span><span class="skill-tag">GPIO</span></div>
-														<p><em>Demonstrates curiosity, resilience, and cross-disciplinary problem-solving</em></p>
-													</div>
-													<div class="project-panel-media">
-														<img src="https://projects-static.raspberrypi.org/projects/get-started-pico-w/c042316dfa248ec9593dff2113be6bc3fb56c6d8/en/images/pico-w-single.png" alt="Raspberry Pi Pico W" onerror="this.closest('.project-panel-media').remove()">
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
-								</div>
-							</div>
-
-								</div>
-
-								<!-- Awards & Recognition -->
-								<div id="awards"></div>
-								<p class="section-eyebrow">03 — Awards</p>
-								<h2 class="major">Awards & Recognition</h2>
-								<div class="community-grid">
-									<div class="community-item scroll-reveal-delay-1 award-card">
-										<h4><i class="fas fa-trophy"></i> Dutch Interactive Award 2023</h4>
-										<p><strong>Participated in the Dutch Interactive Award 2023</strong> for the Data Academy initiative - recognition for innovative approach to enterprise-wide BI education and user enablement.</p>
-										<img src="https://www.emerce.nl/content/uploads/2024/06/53775173849_5e4a811e35_k.jpg" alt="Dutch Interactive Award 2023" onerror="this.remove()">
-									</div>
-
-									<div class="community-item scroll-reveal-delay-2 award-card">
-										<h4><i class="fas fa-award"></i> Mileway AI Challenge Winner</h4>
-										<p><strong>Won the company-wide Mileway AI Challenge 2025 with Nomos AI</strong>, a pre-active AI arrears management system built on Microsoft Fabric. A machine learning model predicts collection outcomes and connected AI agents trigger automated reminders, an innovative application of AI and automation to a real business problem.</p>
-										<img src="assets/images/mileway-ai-challenge.jpg" alt="Receiving the 2025 Mileway AI Challenge winning project cheque for Nomos AI" loading="lazy" onerror="this.remove()">
-										<a href="https://www.linkedin.com/posts/maxime-corondallo_mileway-activity-7357334877232398336-i5OG" target="_blank" class="text-link">View on LinkedIn →</a>
-									</div>
-								</div>
-
+						<article class="scroll-reveal">
 								<!-- Contact Information -->
 								<div id="contact" class="contact-section scroll-reveal-delay-4">
 									<p class="section-eyebrow">04 — Contact</p>
@@ -1082,8 +1016,8 @@
 										<li><a href="mailto:corondallo.m@gmail.com" class="icon fa-envelope"><span class="label">Email</span></a></li>
 									</ul>
 								</div>
+						</article>
 
-							</article>
 
 					</div>
 							
@@ -1110,9 +1044,6 @@
 		<script src="assets/js/scroll-reveal.js"></script>
 		<script src="assets/js/timeline-nav.js"></script>
 		<script src="assets/js/timeline-collapse.js"></script>
-		<script src="assets/js/background-blur.js"></script>
-			<script src="https://use.fontawesome.com/releases/v5.15.4/js/all.js" data-auto-replace-svg="nest"></script>
-			<script src="https://kit.fontawesome.com/3d4e9075fa.js" crossorigin="anonymous"></script>
 
 
 	</body>
