@@ -269,7 +269,7 @@
 		</style>
 		
 	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
-	<link rel="stylesheet" href="assets/css/theme.css?v=55957591" />
+	<link rel="stylesheet" href="assets/css/theme.css?v=8b15aa6d" />
 	</head>
 	
 <body class="is-preload">
@@ -370,9 +370,8 @@
 								<h2 class="major">Awards & Recognition</h2>
 								<div class="community-grid">
 									<div class="community-item scroll-reveal-delay-1 award-card">
-										<h4><i class="fas fa-trophy"></i> Dutch Interactive Award 2023</h4>
-										<p><strong>Participated in the Dutch Interactive Award 2023</strong> for the Data Academy initiative - recognition for innovative approach to enterprise-wide BI education and user enablement.</p>
-										<img loading="lazy" decoding="async" src="https://www.emerce.nl/content/uploads/2024/06/53775173849_5e4a811e35_k.jpg" alt="Dutch Interactive Award 2023" onerror="this.remove()">
+										<h4><i class="fas fa-trophy"></i> Dutch Interactive Award 2023 – Nominee</h4>
+										<p><strong>Nominated for the Dutch Interactive Award 2023</strong> for the Data Academy initiative, for its innovative approach to enterprise-wide BI education and user enablement.</p>
 									</div>
 
 									<div class="community-item scroll-reveal-delay-2 award-card">
@@ -577,9 +576,6 @@
 														</ul>
 														<p><strong>Impact:</strong> Delivered workshops around Europe and put a structured transfer of knowledge in place, so BI know-how spreads across teams instead of staying with a few experts</p>
 													</div>
-													<div class="project-panel-media">
-														<img loading="lazy" decoding="async" src="https://learn.microsoft.com/en-us/power-bi/create-reports/media/service-dashboards/power-bi-dashboard2.png" alt="Power BI Dashboard" onerror="this.closest('.project-panel-media').remove()">
-													</div>
 												</div>
 											</div>
 										</div>
@@ -603,9 +599,6 @@
 														</ul>
 														<p><strong>Impact:</strong> Optimized report design, improved user engagement</p>
 													</div>
-													<div class="project-panel-media">
-														<img loading="lazy" decoding="async" src="https://learn.microsoft.com/en-us/power-automate/media/process-mining-tutorial/process-map-dash.png" alt="Process Mining Dashboard" onerror="this.closest('.project-panel-media').remove()">
-													</div>
 												</div>
 											</div>
 										</div>
@@ -624,10 +617,10 @@
 														<ul>
 															<li>Built Lucidchart diagrams and <strong>explainer videos</strong> visualizing data flow and role structure</li>
 															<li>Formed the base of the company's <strong>Data Academy initiative</strong></li>
-															<li>Enhanced with UC-based charts allowing automatic updates when platform/process evolves</li>
+															<li>Enhanced with charts based on Unity Catalog (UC, Databricks' central register of data) that update automatically when the platform or process evolves</li>
 															<li>Bridged technical architecture with business understanding</li>
 															<li>Collaborated on implementing it with <strong>Saviynt</strong> for a full IAM (identity and access management: who can log in to which tool) rollout across the company's tools</li>
-															<li>Contributed to the implementation of Microsoft skills and their promotion across the company</li>
+															<li>Running Microsoft Skills, an initiative (in preparation, not yet rolled out) to map the skills of people across the company, so we can see who can do which tasks, help new joiners find the right person, and put the right people on the right projects</li>
 														</ul>
 														<p><strong>Impact:</strong> Made BI governance (the rules on who owns, changes and sees company data) transparent, reduced confusion between teams, built trust in the data platform</p>
 														<div class="project-stack"><span class="project-stack-label">Tech Stack</span><span class="skill-tag">Lucidchart</span><span class="skill-tag">RLS modeling</span><span class="skill-tag">video production</span><span class="skill-tag">governance frameworks</span></div>
@@ -747,23 +740,22 @@
 											<div class="project-panel">
 												<div class="project-panel-row">
 													<div class="project-panel-text">
-														<p>In short: a small touchscreen I designed and am building that sits below my laptop, to play music and control my smart home and automations with one tap. It is a CrowPanel Advance 3.5" screen with an ESP32-S3 (a tiny, low-cost computer chip), 480x320 touch. Version 1 focuses on Spotify. More views are planned.</p>
-														<p><strong>Design:</strong></p>
+														<p>In short: a small touchscreen I designed and am building that sits below my laptop, to play music and control my smart home and automations with one tap. It is a 3.5" screen driven by an ESP32-S3 (a tiny, low-cost computer chip).</p>
+														<p><strong>What I designed:</strong></p>
 														<ul>
-															<li>7 UI mockups built in Claude Design at the real screen resolution: Spotify now playing, Home launcher (2x2 grid), n8n workflows, Home Assistant devices, Microsoft To Do, plus "nothing playing" and "offline" states</li>
-															<li>Grey "liquid glass" style with large faded watermark titles, press feedback only (no animations), a sleep/wake toggle, a persistent mini play/next control on every page and a star button to save a song</li>
-															<li>To Do list with scrolling and a separate "Completed" section</li>
+															<li>7 screens mocked up in Claude Design at the real screen size: Spotify now playing, a home launcher, n8n workflows, Home Assistant devices, Microsoft To Do, plus "nothing playing" and "offline" states</li>
+															<li>A calm grey "liquid glass" look, with tap feedback only, a sleep/wake switch, a mini play/next control on every page and a star to save a song</li>
+															<li>A scrolling To Do list with a separate "Completed" section</li>
 														</ul>
-														<p><strong>Architecture:</strong></p>
+														<p><strong>How it works:</strong></p>
 														<ul>
-															<li>Spotify: ESP32 → n8n → Home Assistant → Spotify, with n8n there only to resize the album art for the small screen</li>
-															<li>To Do and Home Assistant devices: the ESP32 talks to Home Assistant directly, since it is plain text</li>
-															<li>Microsoft To Do connected to Home Assistant (open-source smart-home software) so my task lists show up natively, through a secure sign-in (Microsoft Entra ID app registration, OAuth)</li>
-															<li>The screen checks for updates at regular intervals in version 1 (HTTP polling, not MQTT, a faster live-messaging method), and runs firmware (the program inside the device) written with ESP-IDF and LVGL, a screen toolkit</li>
+															<li>Music: the screen asks n8n, which asks Home Assistant (open-source smart-home software), which controls Spotify. n8n is only there to resize the album art for the small screen</li>
+															<li>To Do and smart-home devices: the screen talks to Home Assistant directly</li>
+															<li>My Microsoft To Do lists show up natively in Home Assistant, through a secure sign-in (Microsoft Entra ID, OAuth)</li>
 														</ul>
-														<p><strong>Design review against the hardware:</strong> I checked the mockups against the chip's limits and changed the design: touch buttons enlarged to a safe fingertip size, fonts cut from 13 variants to 4 to save memory, backgrounds and watermarks pre-rendered as images because live blur is not possible, and network calls kept from blocking the screen, with button actions confirmed by the server rather than just shown locally.</p>
-														<p><strong>Research and process:</strong> I compared my approach with ESPHome + LVGL, openHASP and existing Spotify-on-ESP32 projects to choose between ESP-IDF and ESPHome. Claude Code did the hands-on work: a ready-made brief to build the n8n flows, and a hardware bring-up plan that checks the real state of my Mac (port, ESP-IDF, example code, demo flash) before each step.</p>
-														<p><strong>Status:</strong> UI design, architecture, hardware review and the To Do integration in Home Assistant are done. Hardware bring-up (the board has arrived) and the n8n Spotify flows are in progress. Next: turn the mockups into LVGL screens and connect them to the n8n and Home Assistant endpoints.</p>
+														<p><strong>Checked against the hardware:</strong> I tested the mockups against what the chip can do, then changed the design: larger touch buttons, fonts cut from 13 variants to 4 to save memory, backgrounds prepared as images because live blur is not possible, and buttons confirmed by the server before they act.</p>
+														<p><strong>How I worked:</strong> I compared several approaches (ESPHome, openHASP and existing Spotify-on-ESP32 projects) before choosing ESP-IDF, and used Claude Code as an assistant for the hands-on steps, such as a ready-made brief to build the n8n flows and a hardware bring-up checklist.</p>
+														<p><strong>Status:</strong> design, architecture, hardware review and the To Do integration are done. The board has arrived, and hardware bring-up and the n8n Spotify flows are in progress. Next: turn the mockups into working screens and connect them.</p>
 														<div class="project-stack"><span class="project-stack-label">Tech Stack</span><span class="skill-tag">ESP32-S3</span><span class="skill-tag">ESP-IDF</span><span class="skill-tag">LVGL</span><span class="skill-tag">n8n</span><span class="skill-tag">Home Assistant</span><span class="skill-tag">Spotify</span><span class="skill-tag">Microsoft To Do</span><span class="skill-tag">Claude Code</span></div>
 													</div>
 													<div class="project-panel-media">
@@ -782,7 +774,7 @@
 											<div class="project-panel">
 												<div class="project-panel-row">
 													<div class="project-panel-text">
-														<p>Built a comprehensive home automation system using Home Assistant (open-source smart-home software), integrating multiple IoT devices (connected everyday objects such as lights and sensors) and creating intelligent automation workflows for energy efficiency and convenience.</p>
+														<p>Built a comprehensive home automation system using Home Assistant (open-source smart-home software), integrating multiple IoT devices (connected everyday objects such as lights and sensors) and creating intelligent automation workflows for comfort and convenience.</p>
 														<p><strong>Key Features:</strong></p>
 														<ul>
 															<li>Automated lighting based on presence detection and time of day</li>
@@ -792,7 +784,6 @@
 															<li>Custom automation rules written in YAML (a simple configuration format)</li>
 														</ul>
 														<div class="project-stack"><span class="project-stack-label">Tech Stack</span><span class="skill-tag">Home Assistant</span><span class="skill-tag">MQTT</span><span class="skill-tag">ESPHome</span><span class="skill-tag">Zigbee</span><span class="skill-tag">Docker</span></div>
-														<p><strong>Impact:</strong> 30% reduction in energy consumption, seamless smart home experience</p>
 													</div>
 												</div>
 											</div>
@@ -964,14 +955,14 @@
 											<h5>Eurosport — Paris</h5>
 										</div>
 										<div class="timeline-description">
-											<p>New manager at Eurosport, working on revenue and yield (getting the most revenue from available sales opportunities) alongside the sales and commercial departments. On the side, I built a platform for Power BI before Power BI even existed, driven by a desire to move toward more analytical and technical solutions.</p>
+											<p>Junior Revenue Manager at Eurosport, working on revenue and yield (getting the most revenue from available sales opportunities) alongside the sales and commercial departments. On the side, I built a platform for Power BI before Power BI even existed, driven by a desire to move toward more analytical and technical solutions.</p>
 										</div>
 										<div class="timeline-highlight">
 											<strong>Responsibilities:</strong>
 											<ul>
 												<li>Managing the sales report</li>
 												<li>Analyzing trends</li>
-												<li>Optimizing costs and maximizing revenue as a yield manager</li>
+												<li>Optimizing costs and maximizing revenue through yield management</li>
 												<li>Coordinating with various services, including the sales department</li>
 												<li>Staying aligned with the direction of the sales and commercial department</li>
 											</ul>
@@ -992,7 +983,7 @@
 											<h5>EFREI & PSB Paris</h5>
 										</div>
 										<div class="timeline-description">
-											<p>Deep dive into data engineering, business intelligence, and modern analytics platforms. Dual degree combining technical and business expertise.</p>
+											<p>Deep dive into data engineering, business intelligence, and modern analytics platforms. Dual degree combining technical and business expertise, completed as a work-study programme alongside my role at Eurosport.</p>
 										</div>
 										<div class="timeline-skills">
 											<span class="skill-tag">Data Engineering</span>
@@ -1045,7 +1036,6 @@
 											<p class="contact-card-label">Find me on</p>
 											<ul class="icons">
 												<li><a href="https://www.linkedin.com/in/maxime-corondallo/" target="_blank" rel="noopener" class="icon brands fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
-												<li><a href="https://www.facebook.com/maxime.corondallo.5" target="_blank" rel="noopener" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a></li>
 											</ul>
 										</div>
 									</div>
