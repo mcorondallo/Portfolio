@@ -2484,3 +2484,62 @@ button.dj-arrow:disabled {
 	outline: 1px solid var(--gold);
 	outline-offset: 3px;
 }
+
+/* Tool chips: a short plain-language note on hover or keyboard focus */
+.dj-tool {
+	position: relative;
+}
+
+.dj-tool[data-note] {
+	cursor: help;
+	border-style: dashed;
+}
+
+.dj-tool[data-note]:hover,
+.dj-tool[data-note]:focus {
+	color: var(--text);
+	border-color: var(--gold);
+	outline: none;
+}
+
+.dj-tool[data-note]::after {
+	content: attr(data-note);
+	position: absolute;
+	left: 0;
+	bottom: calc(100% + .5rem);
+	width: max-content;
+	max-width: min(17rem, 70vw);
+	padding: .55rem .75rem;
+	font-size: .8125rem;
+	line-height: 1.5;
+	font-weight: 300;
+	text-align: left;
+	white-space: normal;
+	color: var(--text);
+	background: #1a1a1a;
+	border: 1px solid var(--line-strong);
+	border-radius: var(--radius);
+	box-shadow: 0 6px 18px rgba(0, 0, 0, .5);
+	opacity: 0;
+	transform: translateY(3px);
+	pointer-events: none;
+	transition: opacity .15s var(--ease), transform .15s var(--ease);
+	z-index: 5;
+}
+
+.dj-tool[data-note].note-right::after {
+	left: auto;
+	right: 0;
+}
+
+.dj-tool[data-note]:hover::after,
+.dj-tool[data-note]:focus::after {
+	opacity: 1;
+	transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.dj-tool[data-note]::after {
+		transition: none;
+	}
+}

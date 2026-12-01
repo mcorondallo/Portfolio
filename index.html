@@ -767,7 +767,7 @@
 														<ul>
 															<li>Spotify: ESP32 → n8n → Home Assistant → Spotify, with n8n there only to resize the album art for the small screen</li>
 															<li>To Do and Home Assistant devices: the ESP32 talks to Home Assistant directly, since it is plain text</li>
-															<li>Microsoft To Do connected to Home Assistant (open-source smart-home software) so my task lists show up natively, through a secure sign-in (Entra ID app registration, OAuth)</li>
+															<li>Microsoft To Do connected to Home Assistant (open-source smart-home software) so my task lists show up natively, through a secure sign-in (Microsoft Entra ID app registration, OAuth)</li>
 															<li>The screen checks for updates at regular intervals in version 1 (HTTP polling, not MQTT, a faster live-messaging method), and runs firmware (the program inside the device) written with ESP-IDF and LVGL, a screen toolkit</li>
 														</ul>
 														<p><strong>Design review against the hardware:</strong> I checked the mockups against the chip's limits and changed the design: touch buttons enlarged to a safe fingertip size, fonts cut from 13 variants to 4 to save memory, backgrounds and watermarks pre-rendered as images because live blur is not possible, and network calls kept from blocking the screen, with button actions confirmed by the server rather than just shown locally.</p>
@@ -915,7 +915,7 @@
 											<h5>Mileway — Amsterdam</h5>
 										</div>
 										<div class="timeline-description">
-											<p>Lead BI platform strategy for 700+ users. Manage both developer and admin roles for Power BI/Tableau including governance (rules for how company data is owned and shared), role-based access (each person only sees the data their job requires, through Entra ID and RLS), and self-service enablement (letting business users build their own reports). Work with the Data Warehouse team (who maintain the company's central database) on SQL Server integration (~30 tables, largest 30M rows).</p>
+											<p>Lead BI platform strategy for 700+ users. Manage both developer and admin roles for Power BI/Tableau including governance (rules for how company data is owned and shared), role-based access (each person only sees the data their job requires, through Microsoft Entra ID and RLS), and self-service enablement (letting business users build their own reports). Work with the Data Warehouse team (who maintain the company's central database) on SQL Server integration (~30 tables, largest 30M rows).</p>
 										</div>
 										<div class="timeline-skills">
 											<span class="skill-tag">Power BI</span>
