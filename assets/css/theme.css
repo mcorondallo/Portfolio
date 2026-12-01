@@ -1735,33 +1735,82 @@ button.dept-reset:hover {
 	margin: .75rem 0 0;
 }
 
-/* Dots on each project title */
-.dept-dots {
+/* Department tags on each project. Colour only marks a department. */
+.dept-tags {
 	display: inline-flex;
-	gap: .3rem;
 	align-items: center;
+	gap: .4rem;
 	margin-left: auto;
-	flex: 0 0 auto;
+	flex: 0 1 auto;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	min-width: 0;
 }
 
-.dept-dot {
-	display: block;
-	width: .5rem;
-	height: .5rem;
+.dept-tags-rest {
+	font-size: .6875rem;
+	letter-spacing: .12em;
+	text-transform: uppercase;
+	color: var(--text-dim);
+	white-space: nowrap;
+}
+
+.dept-tags-live {
+	display: none;
+	flex-wrap: wrap;
+	gap: .4rem;
+	justify-content: flex-end;
+}
+
+.dept-filter.is-active ~ .projects-expander-container .dept-tags-rest {
+	display: none;
+}
+
+.dept-filter.is-active ~ .projects-expander-container .dept-tags-live {
+	display: inline-flex;
+}
+
+.dept-tag {
+	display: inline-flex;
+	align-items: center;
+	gap: .4rem;
+	font-size: .6875rem;
+	font-weight: 500;
+	letter-spacing: .1em;
+	text-transform: uppercase;
+	color: var(--text);
+	white-space: nowrap;
+	padding: .2rem .55rem;
+	border: 1px solid color-mix(in srgb, var(--dept-color) 55%, transparent);
+	border-radius: 999px;
+}
+
+.dept-tag::before {
+	content: '';
+	width: .45rem;
+	height: .45rem;
 	border-radius: 50%;
 	background: var(--dept-color);
-	opacity: .4;
-	transition: opacity .2s var(--ease), transform .2s var(--ease);
 }
 
-.dept-dot.on {
-	opacity: 1;
-	transform: scale(1.3);
-}
-
-/* Matching projects: title takes the department colour. Others: greyed out. */
+/* Matching projects: title in the site gold. Others: greyed out. */
 #main article .project-expander-item.dept-match .project-expander-header h3 {
-	color: var(--dept-color);
+	color: var(--gold-soft);
+}
+
+/* A greyed-out project the visitor opens anyway becomes fully readable. */
+.project-expander-item.dept-dim.expanded {
+	opacity: 1;
+	filter: none;
+}
+
+/* Count badge sat inside a tall button line-height and rendered as an oval */
+.category-count {
+	line-height: 1.4;
+}
+
+.dept-reset[hidden] {
+	display: none;
 }
 
 .project-expander-item,
@@ -1799,15 +1848,39 @@ button.dept-reset:hover {
 		white-space: nowrap;
 	}
 
-	.dept-dots {
+	.project-expander-header {
+		flex-wrap: wrap;
+	}
+
+	#main article .project-expander-header h3 {
+		flex: 1 1 0;
+		min-width: 0;
+	}
+
+	/* On phones the resting label is noise; tags appear only with a selection */
+	.dept-tags-rest {
 		display: none;
+	}
+
+	.dept-filter:not(.is-active) ~ .projects-expander-container .dept-tags {
+		display: none;
+	}
+
+	.dept-tags {
+		order: 3;
+		flex-basis: 100%;
+		justify-content: flex-start;
+		margin: .15rem 0 0 1.85rem;
+	}
+
+	.dept-tags-live {
+		justify-content: flex-start;
 	}
 }
 
 @media (prefers-reduced-motion: reduce) {
 	.project-expander-item,
-	.projects-category-header,
-	.dept-dot {
+	.projects-category-header {
 		transition: none;
 	}
 }
