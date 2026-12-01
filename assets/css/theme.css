@@ -1911,3 +1911,407 @@ button.dept-reset:hover {
 .help-lane p {
 	font-size: .9375rem;
 }
+
+/* ---- Data journey: clickable explainer ---------------------------------- */
+.data-journey {
+	margin: 0 0 clamp(2.5rem, 5vw, 3.5rem);
+	--dj-progress: 0;
+	--dj-dot: 3rem;
+}
+
+.data-journey[hidden] {
+	display: none;
+}
+
+.dj-intro {
+	font-size: .9375rem;
+	color: var(--text-muted);
+	margin: -.5rem 0 1.75rem;
+	max-width: 46rem;
+}
+
+.dj-track {
+	position: relative;
+}
+
+/* Base line, gold progress line and flowing "data" dots, all behind the steps */
+.dj-track::before,
+.dj-track::after,
+.dj-steps::before {
+	content: '';
+	position: absolute;
+	top: calc(var(--dj-dot) / 2);
+	left: calc(100% / 14);
+	height: 2px;
+	transform: translateY(-1px);
+	pointer-events: none;
+}
+
+.dj-track::before {
+	right: calc(100% / 14);
+	background: var(--line-strong);
+}
+
+.dj-track::after {
+	width: calc((100% - 100% / 7) * var(--dj-progress));
+	background: var(--gold);
+	transition: width .6s var(--ease);
+}
+
+.dj-steps::before {
+	right: calc(100% / 14);
+	background-image: radial-gradient(circle, var(--gold-soft) 0 1.5px, transparent 2px);
+	background-size: 22px 2px;
+	background-repeat: repeat-x;
+	opacity: .55;
+	animation: dj-flow 1.6s linear infinite;
+	z-index: 1;
+}
+
+@keyframes dj-flow {
+	from { background-position: 0 0; }
+	to { background-position: 22px 0; }
+}
+
+.dj-steps {
+	list-style: none;
+	display: grid;
+	grid-template-columns: repeat(7, 1fr);
+	margin: 0;
+	padding: 0;
+}
+
+.dj-step {
+	position: relative;
+	z-index: 2;
+	display: flex;
+	justify-content: center;
+	margin: 0;
+	padding: 0;
+}
+
+.dj-step-btn,
+button.dj-step-btn {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: .45rem;
+	width: 100%;
+	height: auto;
+	padding: 0 .25rem .25rem;
+	/* the template clips button overflow, which cut the active step's glow */
+	overflow: visible;
+	white-space: normal;
+	line-height: 1.2;
+	background: none;
+	border: 0;
+	box-shadow: none;
+	color: var(--text-muted);
+	font-family: var(--font-body);
+	text-transform: none;
+	letter-spacing: 0;
+	cursor: pointer;
+}
+
+.dj-step-btn:hover,
+button.dj-step-btn:hover {
+	background: none;
+	box-shadow: none;
+	color: var(--text);
+}
+
+.dj-step-btn:focus {
+	outline: none;
+}
+
+.dj-step-btn:focus-visible .dj-dot {
+	outline: 1px solid var(--gold);
+	outline-offset: 4px;
+}
+
+.dj-dot {
+	display: grid;
+	place-items: center;
+	width: var(--dj-dot);
+	height: var(--dj-dot);
+	border-radius: 50%;
+	background: var(--bg);
+	border: 1px solid var(--line-strong);
+	color: var(--text-dim);
+	font-size: 1rem;
+	transition: background .3s var(--ease), border-color .3s var(--ease), color .3s var(--ease), transform .3s var(--ease);
+}
+
+.dj-step-btn:hover .dj-dot {
+	border-color: var(--gold);
+	color: var(--gold-soft);
+}
+
+.dj-step.is-done .dj-dot {
+	border-color: var(--gold);
+	color: var(--gold);
+}
+
+.dj-step.is-active .dj-dot {
+	background: var(--gold);
+	border-color: var(--gold);
+	color: var(--bg);
+	transform: scale(1.08);
+	box-shadow: 0 0 0 6px rgba(201, 162, 75, .15);
+	animation: dj-pulse 2.4s var(--ease) infinite;
+}
+
+@keyframes dj-pulse {
+	0%, 100% { box-shadow: 0 0 0 6px rgba(201, 162, 75, .15); }
+	50% { box-shadow: 0 0 0 11px rgba(201, 162, 75, .05); }
+}
+
+.dj-num {
+	font-size: .625rem;
+	letter-spacing: .2em;
+	color: var(--text-dim);
+	margin-top: .35rem;
+}
+
+.dj-label {
+	font-size: .75rem;
+	font-weight: 500;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+	text-align: center;
+}
+
+.dj-step.is-active .dj-label,
+.dj-step.is-active .dj-num {
+	color: var(--gold-soft);
+}
+
+/* Panel */
+.dj-panel {
+	margin-top: 1.75rem;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	background: var(--surface);
+	padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.dj-panel.dj-enter .dj-panel-inner {
+	animation: dj-in .4s var(--ease);
+}
+
+@keyframes dj-in {
+	from { opacity: 0; transform: translateY(6px); }
+	to { opacity: 1; transform: none; }
+}
+
+.dj-panel-step {
+	font-size: .6875rem;
+	letter-spacing: .18em;
+	text-transform: uppercase;
+	color: var(--gold);
+	margin: 0 0 .5rem;
+}
+
+.dj-panel-title,
+#main article .dj-panel-title {
+	font-family: var(--font-display);
+	font-size: clamp(1.5rem, 3vw, 2rem);
+	font-weight: 400;
+	letter-spacing: 0;
+	text-transform: none;
+	line-height: 1.15;
+	color: var(--text);
+	margin: 0 0 1.25rem;
+}
+
+.dj-cols {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 1.5rem 2rem;
+}
+
+.dj-col-label {
+	font-size: .6875rem;
+	font-weight: 500;
+	letter-spacing: .15em;
+	text-transform: uppercase;
+	color: var(--text-dim);
+	margin: 0 0 .5rem;
+}
+
+.dj-col-help {
+	border-left: 2px solid var(--gold);
+	padding-left: 1.25rem;
+}
+
+.dj-col-help .dj-col-label {
+	color: var(--gold);
+}
+
+.dj-col-text {
+	font-size: .9375rem;
+	line-height: 1.7;
+	color: var(--text-muted);
+	margin: 0;
+}
+
+.dj-col-help .dj-col-text {
+	color: var(--text);
+}
+
+.dj-foot {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 1rem 2rem;
+	margin-top: 1.5rem;
+	padding-top: 1.25rem;
+	border-top: 1px solid var(--line);
+}
+
+.dj-tools,
+.dj-related {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: .4rem;
+}
+
+.dj-tool {
+	font-size: .75rem;
+	color: var(--text-muted);
+	border: 1px solid var(--line-strong);
+	border-radius: 999px;
+	padding: .2rem .65rem;
+}
+
+.dj-related-label {
+	font-size: .6875rem;
+	letter-spacing: .15em;
+	text-transform: uppercase;
+	color: var(--text-dim);
+	margin-right: .35rem;
+}
+
+.dj-project,
+button.dj-project,
+.dj-nav-btn,
+button.dj-nav-btn {
+	height: auto;
+	line-height: 1.3;
+	font-family: var(--font-body);
+	font-size: .8125rem;
+	font-weight: 400;
+	letter-spacing: 0;
+	text-transform: none;
+	box-shadow: none;
+	cursor: pointer;
+	transition: color .2s var(--ease), border-color .2s var(--ease), background .2s var(--ease);
+}
+
+.dj-project,
+button.dj-project {
+	color: var(--gold-soft);
+	background: none;
+	border: 1px solid rgba(201, 162, 75, .45);
+	border-radius: 999px;
+	padding: .3rem .8rem;
+}
+
+.dj-project:hover,
+button.dj-project:hover {
+	color: var(--bg);
+	background: var(--gold);
+	border-color: var(--gold);
+	box-shadow: none;
+}
+
+.dj-project::after {
+	content: ' →';
+}
+
+.dj-nav {
+	display: flex;
+	justify-content: space-between;
+	margin-top: 1.25rem;
+}
+
+.dj-nav-btn,
+button.dj-nav-btn {
+	background: none;
+	border: 0;
+	padding: .4rem 0;
+	color: var(--text-muted);
+}
+
+.dj-nav-btn:hover,
+button.dj-nav-btn:hover {
+	color: var(--gold-soft);
+	background: none;
+	box-shadow: none;
+}
+
+.dj-nav-btn:disabled {
+	opacity: .3;
+	cursor: default;
+}
+
+.dj-nav-next {
+	color: var(--text);
+}
+
+.dj-project:focus-visible,
+.dj-nav-btn:focus-visible {
+	outline: 1px solid var(--gold);
+	outline-offset: 3px;
+}
+
+/* A project opened from the journey briefly glows so the eye finds it */
+.project-expander-item.dj-flash {
+	animation: dj-flash 1.6s var(--ease);
+}
+
+@keyframes dj-flash {
+	0%, 100% { background: transparent; }
+	25% { background: rgba(201, 162, 75, .1); }
+}
+
+@media screen and (max-width: 736px) {
+	.data-journey {
+		--dj-dot: 2.4rem;
+	}
+
+	.dj-dot {
+		font-size: .85rem;
+	}
+
+	/* Seven labels do not fit a phone; the panel names the step instead */
+	.dj-label,
+	.dj-num {
+		display: none;
+	}
+
+	.dj-cols {
+		grid-template-columns: 1fr;
+		gap: 1.25rem;
+	}
+
+	.dj-col-help {
+		padding-left: 1rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.dj-steps::before,
+	.dj-step.is-active .dj-dot,
+	.dj-panel.dj-enter .dj-panel-inner,
+	.project-expander-item.dj-flash {
+		animation: none;
+	}
+
+	.dj-track::after,
+	.dj-dot {
+		transition: none;
+	}
+}
