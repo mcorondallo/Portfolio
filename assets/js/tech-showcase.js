@@ -20,11 +20,34 @@ document.addEventListener('DOMContentLoaded', function() {
 			techTrack.appendChild(clone);
 		});
 
-		// Add click event handlers to all items (including clones)
+		// Add event handlers to all items (including clones).
+		// A mouse or pen shows the description on hover, no click needed; the keyboard
+		// shows it on focus. A finger has no hover, so a tap still opens it.
+		let lastPointer = 'mouse';
 		const allTechItems = document.querySelectorAll('.tech-item');
 		allTechItems.forEach(function(item) {
+			item.addEventListener('pointerdown', function(e) { lastPointer = e.pointerType; });
+
+			item.addEventListener('pointerenter', function(e) {
+				lastPointer = e.pointerType;
+				if (e.pointerType === 'mouse' || e.pointerType === 'pen') showFor(this);
+			});
+
+			// Moving between logos keeps the strip paused; it resumes when the pointer leaves the strip
+			item.addEventListener('pointerleave', function(e) {
+				if (e.pointerType === 'mouse' || e.pointerType === 'pen') closeAllTooltips();
+			});
+
+			item.addEventListener('focus', function() {
+				if (this.matches(':focus-visible')) showFor(this);
+			});
+			item.addEventListener('blur', function() {
+				if (lastPointer !== 'touch') hideAll();
+			});
+
 			item.addEventListener('click', function(e) {
 				e.stopPropagation();
+				if (lastPointer === 'mouse' || lastPointer === 'pen') return; // already shown on hover
 				handleTechClick(this);
 			});
 
@@ -64,11 +87,27 @@ document.addEventListener('DOMContentLoaded', function() {
 			});
 
 			techCarousel.addEventListener('mouseleave', function() {
+				if (lastPointer !== 'touch') { hideAll(); return; }
 				if (!isPaused) {
 					techTrack.style.animationPlayState = 'running';
 				}
 			});
 		}
+	}
+
+	/**
+	 * Hover/focus: show this item's description and pause the carousel
+	 */
+	function showFor(item) {
+		if (activeTooltip && activeTooltip.dataset.tech === item.dataset.tech) return;
+		closeAllTooltips();
+		showTooltip(item, item.dataset.description);
+		pauseAnimation();
+	}
+
+	function hideAll() {
+		closeAllTooltips();
+		resumeAnimation();
 	}
 
 	/**
@@ -181,7 +220,7 @@ function createTechItem(tech, index) {
 	item.dataset.description = tech.description || 'No description available';
 	item.setAttribute('role', 'button');
 	item.setAttribute('tabindex', '0');
-	item.setAttribute('aria-label', tech.name + ' - Click to view description');
+	item.setAttribute('aria-label', tech.name + ' - show description');
 
 	// Calculate animation delay for stagger effect
 	const animationDelay = (index * 0.1) + 's';
