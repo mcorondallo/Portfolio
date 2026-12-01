@@ -89,11 +89,15 @@
 			var header = item.querySelector('.project-expander-header');
 			if (header) header.click();
 		}
+		// Opening one project collapses another (often above it), which moves the
+		// target. Scroll only once those 0.4s animations have finished.
 		var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-		var top = item.getBoundingClientRect().top + window.pageYOffset - 90;
-		window.scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' });
-		item.classList.add('dj-flash');
-		setTimeout(function () { item.classList.remove('dj-flash'); }, 1600);
+		setTimeout(function () {
+			var top = item.getBoundingClientRect().top + window.pageYOffset - 90;
+			window.scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' });
+			item.classList.add('dj-flash');
+			setTimeout(function () { item.classList.remove('dj-flash'); }, 1600);
+		}, reduce ? 0 : 480);
 	}
 
 	document.addEventListener('DOMContentLoaded', function () {
