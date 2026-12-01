@@ -1571,3 +1571,243 @@ a:hover {
 body {
 	background-attachment: scroll;
 }
+
+/* ---- "How I can help you" block ---------------------------------------- */
+.help-lanes {
+	margin: 0 0 clamp(2rem, 4vw, 3rem);
+}
+
+.help-lanes-title,
+#main article .help-lanes-title {
+	font-family: var(--font-display);
+	font-size: clamp(1.5rem, 3vw, 2rem);
+	font-weight: 400;
+	letter-spacing: 0;
+	text-transform: none;
+	color: var(--text);
+	margin: 0 0 1.25rem;
+}
+
+.help-lanes-grid {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 1.5rem;
+}
+
+.help-lane {
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	padding: 1.5rem;
+}
+
+.help-lane h4,
+#main article .help-lane h4 {
+	font-family: var(--font-body);
+	font-size: .75rem;
+	font-weight: 500;
+	letter-spacing: .15em;
+	text-transform: uppercase;
+	color: var(--gold);
+	margin: 0 0 .75rem;
+}
+
+.help-lane h4 i {
+	margin-right: .6rem;
+}
+
+.help-lane p {
+	margin: 0;
+	color: var(--text-muted);
+	line-height: 1.7;
+}
+
+@media screen and (max-width: 736px) {
+	.help-lanes-grid {
+		grid-template-columns: 1fr;
+		gap: 1rem;
+	}
+
+	.help-lane {
+		padding: 1.25rem;
+	}
+}
+
+/* ---- Department filter -------------------------------------------------- */
+.dept-filter {
+	margin: 0 0 1.5rem;
+}
+
+.dept-filter[hidden] {
+	display: none;
+}
+
+.dept-filter-label {
+	font-size: .9375rem;
+	color: var(--text-muted);
+	margin: 0 0 .9rem;
+}
+
+.dept-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .5rem;
+	align-items: center;
+}
+
+.dept-chip,
+button.dept-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: .5rem;
+	height: auto;
+	line-height: 1.2;
+	padding: .55rem .9rem;
+	font-family: var(--font-body);
+	font-size: .75rem;
+	font-weight: 500;
+	letter-spacing: .1em;
+	text-transform: uppercase;
+	color: var(--text-muted);
+	background: transparent;
+	border: 1px solid var(--line-strong);
+	border-radius: 999px;
+	box-shadow: none;
+	cursor: pointer;
+	transition: color .2s var(--ease), border-color .2s var(--ease), background .2s var(--ease);
+}
+
+.dept-chip:hover,
+button.dept-chip:hover {
+	color: var(--text);
+	border-color: var(--dept-color);
+	background: transparent;
+	box-shadow: none;
+}
+
+.dept-chip.on,
+button.dept-chip.on {
+	color: var(--text);
+	border-color: var(--dept-color);
+	background: color-mix(in srgb, var(--dept-color) 16%, transparent);
+}
+
+.dept-chip:focus-visible,
+.dept-reset:focus-visible {
+	outline: 1px solid var(--gold);
+	outline-offset: 3px;
+}
+
+.dept-chip-dot {
+	display: inline-block;
+	width: .55rem;
+	height: .55rem;
+	border-radius: 50%;
+	background: var(--dept-color);
+}
+
+.dept-reset,
+button.dept-reset {
+	height: auto;
+	line-height: 1.2;
+	padding: .55rem .5rem;
+	font-family: var(--font-body);
+	font-size: .75rem;
+	letter-spacing: .1em;
+	text-transform: uppercase;
+	color: var(--text-dim);
+	background: none;
+	border: 0;
+	box-shadow: none;
+	cursor: pointer;
+}
+
+.dept-reset:hover,
+button.dept-reset:hover {
+	color: var(--gold-soft);
+	background: none;
+	box-shadow: none;
+}
+
+.dept-status {
+	min-height: 1.4em;
+	font-size: .8125rem;
+	color: var(--text-dim);
+	margin: .75rem 0 0;
+}
+
+/* Dots on each project title */
+.dept-dots {
+	display: inline-flex;
+	gap: .3rem;
+	align-items: center;
+	margin-left: auto;
+	flex: 0 0 auto;
+}
+
+.dept-dot {
+	display: block;
+	width: .5rem;
+	height: .5rem;
+	border-radius: 50%;
+	background: var(--dept-color);
+	opacity: .4;
+	transition: opacity .2s var(--ease), transform .2s var(--ease);
+}
+
+.dept-dot.on {
+	opacity: 1;
+	transform: scale(1.3);
+}
+
+/* Matching projects: title takes the department colour. Others: greyed out. */
+#main article .project-expander-item.dept-match .project-expander-header h3 {
+	color: var(--dept-color);
+}
+
+.project-expander-item,
+.projects-category-header {
+	transition: opacity .3s var(--ease), filter .3s var(--ease);
+}
+
+.project-expander-item.dept-dim {
+	opacity: .32;
+	filter: grayscale(1);
+}
+
+.projects-category.dept-dim > .projects-category-header {
+	opacity: .4;
+}
+
+@media screen and (max-width: 736px) {
+	.dept-chips {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		padding-bottom: .4rem;
+		margin-right: -1.25rem;
+		padding-right: 1.25rem;
+		scrollbar-width: none;
+	}
+
+	.dept-chips::-webkit-scrollbar {
+		display: none;
+	}
+
+	.dept-chip,
+	button.dept-chip,
+	.dept-reset {
+		flex: 0 0 auto;
+		white-space: nowrap;
+	}
+
+	.dept-dots {
+		display: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.project-expander-item,
+	.projects-category-header,
+	.dept-dot {
+		transition: none;
+	}
+}
