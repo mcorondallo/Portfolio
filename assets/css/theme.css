@@ -2246,7 +2246,7 @@ button.dj-project:hover {
 	line-height: 1.7;
 	color: var(--text-muted);
 	margin: -.25rem 0 1.75rem;
-	max-width: 46rem;
+	max-width: none;
 }
 
 .dj-lead strong {
