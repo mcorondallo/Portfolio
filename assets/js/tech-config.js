@@ -199,7 +199,7 @@ const techConfig = [
 	},
 	{
 		name: 'Figma',
-		icon: 'https://static.vecteezy.com/system/resources/previews/065/386/871/non_2x/figma-logo-icon-figma-app-editable-transparent-background-premium-social-media-design-for-digital-download-free-png.png',
+		icon: 'https://upload.wikimedia.org/wikipedia/commons/3/33/Figma-logo.svg',
 		url: 'https://www.figma.com/',
 		category: 'design',
 		description: 'Collaborative design tool for UI/UX mockups, prototyping, and design system documentation.'
