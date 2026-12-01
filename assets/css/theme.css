@@ -1594,50 +1594,6 @@ body {
 	margin: 0 0 1.25rem;
 }
 
-.help-lanes-grid {
-	display: grid;
-	grid-template-columns: repeat(2, 1fr);
-	gap: 1.5rem;
-}
-
-.help-lane {
-	border: 1px solid var(--line);
-	border-radius: var(--radius);
-	padding: 1.5rem;
-}
-
-.help-lane h4,
-#main article .help-lane h4 {
-	font-family: var(--font-body);
-	font-size: .75rem;
-	font-weight: 500;
-	letter-spacing: .15em;
-	text-transform: uppercase;
-	color: var(--gold);
-	margin: 0 0 .75rem;
-}
-
-.help-lane h4 i {
-	margin-right: .6rem;
-}
-
-.help-lane p {
-	margin: 0;
-	color: var(--text-muted);
-	line-height: 1.7;
-}
-
-@media screen and (max-width: 736px) {
-	.help-lanes-grid {
-		grid-template-columns: 1fr;
-		gap: 1rem;
-	}
-
-	.help-lane {
-		padding: 1.25rem;
-	}
-}
-
 /* ---- Department filter -------------------------------------------------- */
 .dept-filter {
 	margin: 0 0 1.5rem;
@@ -1905,11 +1861,6 @@ button.dept-reset:hover {
 	text-transform: uppercase;
 	color: var(--gold);
 	margin: 0 0 1rem;
-}
-
-/* Card text uses one size across the page (15px) */
-.help-lane p {
-	font-size: .9375rem;
 }
 
 /* ---- Data journey: clickable explainer ---------------------------------- */
@@ -2195,9 +2146,7 @@ button.dj-step-btn:hover {
 }
 
 .dj-project,
-button.dj-project,
-.dj-nav-btn,
-button.dj-nav-btn {
+button.dj-project {
 	height: auto;
 	line-height: 1.3;
 	font-family: var(--font-body);
@@ -2231,38 +2180,8 @@ button.dj-project:hover {
 	content: ' →';
 }
 
-.dj-nav {
-	display: flex;
-	justify-content: space-between;
-	margin-top: 1.25rem;
-}
-
-.dj-nav-btn,
-button.dj-nav-btn {
-	background: none;
-	border: 0;
-	padding: .4rem 0;
-	color: var(--text-muted);
-}
-
-.dj-nav-btn:hover,
-button.dj-nav-btn:hover {
-	color: var(--gold-soft);
-	background: none;
-	box-shadow: none;
-}
-
-.dj-nav-btn:disabled {
-	opacity: .3;
-	cursor: default;
-}
-
-.dj-nav-next {
-	color: var(--text);
-}
-
 .dj-project:focus-visible,
-.dj-nav-btn:focus-visible {
+.dj-arrow:focus-visible {
 	outline: 1px solid var(--gold);
 	outline-offset: 3px;
 }
@@ -2319,16 +2238,14 @@ button.dj-nav-btn:hover {
 
 /* ---- Journey now lives inside "How I can help you" ---------------------- */
 .help-lanes .data-journey {
-	margin: clamp(2rem, 4vw, 3rem) 0 0;
-	padding-top: clamp(2rem, 4vw, 3rem);
-	border-top: 1px solid var(--line);
+	margin: 0;
 }
 
 .dj-lead {
 	font-size: .9375rem;
 	line-height: 1.7;
 	color: var(--text-muted);
-	margin: 0 0 1.75rem;
+	margin: -.25rem 0 1.75rem;
 	max-width: 46rem;
 }
 
@@ -2498,4 +2415,72 @@ button.projects-toggle-all:hover {
 	font-size: .75rem;
 	line-height: 1.4;
 	margin: 0 0 1.1rem;
+}
+
+/* ---- Journey: small previous / next arrows in the panel header ---------- */
+.dj-panel-top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	margin: 0 0 .5rem;
+}
+
+.dj-panel-top .dj-panel-step {
+	margin: 0;
+}
+
+.dj-arrows {
+	display: flex;
+	gap: .4rem;
+	flex: 0 0 auto;
+}
+
+.dj-arrow,
+button.dj-arrow {
+	display: grid;
+	place-items: center;
+	width: 2rem;
+	height: 2rem;
+	padding: 0;
+	font-size: .6875rem;
+	line-height: 1;
+	color: var(--text-muted);
+	background: transparent;
+	border: 1px solid var(--line-strong);
+	border-radius: 50%;
+	box-shadow: none;
+	cursor: pointer;
+	transition: color .2s var(--ease), border-color .2s var(--ease), background .2s var(--ease);
+}
+
+.dj-arrow:hover,
+button.dj-arrow:hover {
+	color: var(--gold-soft);
+	border-color: var(--gold);
+	background: transparent;
+	box-shadow: none;
+}
+
+.dj-arrow-next,
+button.dj-arrow-next {
+	color: var(--gold-soft);
+	border-color: rgba(201, 162, 75, .5);
+}
+
+.dj-arrow:disabled,
+button.dj-arrow:disabled {
+	opacity: .3;
+	cursor: default;
+	color: var(--text-dim);
+	border-color: var(--line);
+}
+
+.dj-arrow:focus {
+	outline: none;
+}
+
+.dj-arrow:focus-visible {
+	outline: 1px solid var(--gold);
+	outline-offset: 3px;
 }

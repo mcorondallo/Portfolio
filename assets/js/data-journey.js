@@ -143,7 +143,25 @@
 			panel.setAttribute('aria-labelledby', 'dj-tab-' + step.id);
 			panel.textContent = '';
 			var inner = el('div', 'dj-panel-inner');
+			var top = el('div', 'dj-panel-top');
 			var head = el('p', 'dj-panel-step', 'Step ' + (i + 1) + ' of ' + STEPS.length + ' · ' + step.label);
+			var nav = el('div', 'dj-arrows');
+			var prev = el('button', 'dj-arrow');
+			prev.type = 'button';
+			prev.setAttribute('aria-label', 'Previous step');
+			prev.innerHTML = '<i class="fas fa-chevron-left" aria-hidden="true"></i>';
+			prev.disabled = i === 0;
+			prev.addEventListener('click', function () { show(i - 1, true); });
+			var last = i === STEPS.length - 1;
+			var next = el('button', 'dj-arrow dj-arrow-next');
+			next.type = 'button';
+			next.setAttribute('aria-label', last ? 'Back to the first step' : 'Next step');
+			next.innerHTML = '<i class="fas ' + (last ? 'fa-redo-alt' : 'fa-chevron-right') + '" aria-hidden="true"></i>';
+			next.addEventListener('click', function () { show(last ? 0 : i + 1, true); });
+			nav.appendChild(prev);
+			nav.appendChild(next);
+			top.appendChild(head);
+			top.appendChild(nav);
 			var h = el('h4', 'dj-panel-title', step.title);
 			var cols = el('div', 'dj-cols');
 			var c1 = el('div', 'dj-col');
@@ -173,22 +191,10 @@
 				foot.appendChild(rel);
 			}
 
-			var nav = el('div', 'dj-nav');
-			var prev = el('button', 'dj-nav-btn', '← Previous');
-			prev.type = 'button';
-			prev.disabled = i === 0;
-			prev.addEventListener('click', function () { show(i - 1, true); });
-			var next = el('button', 'dj-nav-btn dj-nav-next', i === STEPS.length - 1 ? 'Back to the start' : 'Next step →');
-			next.type = 'button';
-			next.addEventListener('click', function () { show(i === STEPS.length - 1 ? 0 : i + 1, true); });
-			nav.appendChild(prev);
-			nav.appendChild(next);
-
-			inner.appendChild(head);
+			inner.appendChild(top);
 			inner.appendChild(h);
 			inner.appendChild(cols);
 			inner.appendChild(foot);
-			inner.appendChild(nav);
 			panel.appendChild(inner);
 			if (user) {
 				panel.classList.remove('dj-enter');
