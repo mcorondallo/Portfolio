@@ -1538,14 +1538,14 @@ a:hover {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	width: 44px;
-	height: 44px;
+	width: 56px;
+	height: 56px;
 	border: 0;
 	border-radius: 0;
 	box-shadow: none;
 	background: none;
 	color: var(--text-muted);
-	font-size: 20px;
+	font-size: 28px;
 	filter: none;
 	transition: color .2s var(--ease);
 }
@@ -1557,7 +1557,7 @@ a:hover {
 }
 
 .contact-section .icons a.icon:before {
-	font-size: 20px;
+	font-size: 28px;
 	line-height: 1;
 }
 
