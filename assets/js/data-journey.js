@@ -236,6 +236,13 @@
 
 			inner.appendChild(top);
 			inner.appendChild(h);
+			var scene = window.DJ_SCENES && window.DJ_SCENES[step.id];
+			if (scene) {
+				var fig = el('figure', 'dj-scene');
+				fig.innerHTML = scene.svg;
+				fig.appendChild(el('figcaption', 'dj-scene-caption', scene.caption));
+				inner.appendChild(fig);
+			}
 			inner.appendChild(cols);
 			inner.appendChild(foot);
 			panel.appendChild(inner);
