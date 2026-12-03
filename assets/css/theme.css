@@ -2707,3 +2707,9 @@ button.contact-copy.is-copied {
 	box-shadow: none;
 	background: none;
 }
+
+/* Photos stay visible when the text is collapsed */
+.award-card > img,
+.award-card > .award-photo { margin-top: 1.25rem; }
+.award-card .award-more { margin-top: 1rem; }
+#main article button.award-toggle { margin-top: 1rem; }
