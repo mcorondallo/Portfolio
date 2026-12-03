@@ -2652,10 +2652,25 @@ button.contact-copy.is-copied {
 
 
 
-/* Nominee badge: small and round, not full card width */
-.award-card img.award-badge {
-	width: 110px;
-	max-width: 40%;
+/* Award photo with the nominee badge laid over its corner */
+.award-photo {
+	position: relative;
+	margin-top: auto;
+	padding-top: 1.25rem;
+}
+.award-card .award-photo img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: var(--radius);
+	margin: 0;
+}
+.award-card .award-photo img.award-badge {
+	position: absolute;
+	top: calc(1.25rem + .6rem);
+	left: .6rem;
+	width: 84px;
+	max-width: 24%;
 	border-radius: 0;
-	margin-top: 1.25rem;
+	filter: drop-shadow(0 2px 6px rgba(0,0,0,.45));
 }
