@@ -438,6 +438,7 @@
 															<li>Managing Databricks workspaces (each team's own working area) and notebooks (documents where data work is written and run)</li>
 															<li>Drafting the migration plan from the existing data warehouse to Databricks</li>
 															<li>Developing skills for Databricks Genie</li>
+							<li>Defining how the teams communicate in Microsoft Teams, and writing reusable AI agent instructions (templates) for the migration documentation</li>
 														</ul>
 														<div class="project-stack"><span class="project-stack-label">Tech Stack</span><span class="skill-tag">Databricks</span><span class="skill-tag">Databricks Genie</span><span class="skill-tag">Notebooks</span><span class="skill-tag">SQL</span></div>
 													</div>
@@ -482,15 +483,26 @@
 											<div class="project-panel">
 												<div class="project-panel-row">
 													<div class="project-panel-text">
-														<p>Ticketing system automation using an AI agent. When someone raises a request, an AI assistant built into Jira (Rovo) helps the person handling it, so users get faster and more consistent answers. It works for every department.</p>
-														<p><strong>What the agent does:</strong></p>
+														<p>Ticketing and reporting automation using AI agents in Jira (Rovo is Jira's built-in AI assistant). The agents take over the repetitive work, such as chasing status and writing up what went wrong, so people can focus on solving problems. The support desk works for every department.</p>
+														<p><strong>Support desk assistant:</strong></p>
 														<ul>
 															<li>Comments on each ticket</li>
 															<li>Finds related tickets, and uses the requester's previous requests to help the operator answer their question</li>
 															<li>Suggests guidance from similar past cases</li>
 															<li>Automates the matching Confluence documentation</li>
 														</ul>
-														<div class="project-stack"><span class="project-stack-label">Tech Stack</span><span class="skill-tag">Jira</span><span class="skill-tag">Jira Automation</span><span class="skill-tag">Rovo AI</span><span class="skill-tag">Confluence</span><span class="skill-tag">Agent Design</span></div>
+														<p><strong>Automated root cause analysis</strong> (a short explanation of why something went wrong):</p>
+														<ul>
+															<li>When a ticket is closed, resolved or done, the agent reads all the comments. If a root cause is already written, it stops, so nothing is duplicated</li>
+															<li>Otherwise it writes a factual root cause of 2 to 3 sentences from the description and the discussion, and posts it as an internal comment (visible to the team only), tagging the assignee to review it</li>
+														</ul>
+														<p><strong>Daily stand-up summary</strong> (the team's short daily status meeting):</p>
+														<ul>
+															<li>Every day at lunchtime, Amsterdam time, the agent reviews what changed on the Data Platform team's board in the last 24 hours, or 72 hours on Mondays</li>
+															<li>It keeps the comments that matter (decisions, questions, blockers), ignores chatter such as "thanks" or "+1", and credits the commenter when they are not the assignee</li>
+															<li>It publishes a structured table to Confluence automatically, so nobody has to chase status by hand</li>
+														</ul>
+														<div class="project-stack"><span class="project-stack-label">Tech Stack</span><span class="skill-tag">Jira</span><span class="skill-tag">Jira Automation</span><span class="skill-tag">Rovo AI</span><span class="skill-tag">Confluence</span><span class="skill-tag">Scheduled Automation</span><span class="skill-tag">Agent Design</span></div>
 													</div>
 												</div>
 											</div>
