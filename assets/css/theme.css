@@ -2713,3 +2713,6 @@ button.contact-copy.is-copied {
 .award-card > .award-photo { margin-top: 1.25rem; }
 .award-card .award-more { margin-top: 1rem; }
 #main article button.award-toggle { margin-top: 1rem; }
+
+/* Hero eyebrow: the word "Portfolio" in white, the rest stays gold */
+#header .content .hero-eyebrow .hero-eyebrow-word { color: var(--text); }
