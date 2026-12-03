@@ -2844,10 +2844,9 @@ button.contact-copy.is-copied {
 	.dj-scene-caption { font-size: .66rem; letter-spacing: .05em; }
 }
 
-/* About me: a clear break between the personal description and the career (CV) */
-.about-divider {
-	margin: clamp(2rem, 4vw, 3rem) 0 1.25rem;
-	padding-top: clamp(1.5rem, 3vw, 2.25rem);
-	border-top: 1px solid var(--line-strong);
-}
-#main article .about-divider .about-subhead { margin: 0; }
+/* About me: Summary, Outside of work and My career share one format
+   (hairline above, small gold label). Summary is the first block, so no extra top gap. */
+.about-outside.about-summary { margin-top: 0; }
+.about-outside.about-summary p:not(.about-subhead) { margin: 0; }
+.about-outside.about-career { margin-top: clamp(2rem, 4vw, 2.75rem); padding-top: 1.5rem; }
+#main article .about-outside.about-career .about-subhead { margin: 0 0 .5rem; }
