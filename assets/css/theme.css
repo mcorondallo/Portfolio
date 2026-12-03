@@ -2855,3 +2855,28 @@ button.contact-copy.is-copied {
    line up with the career block below instead of stopping short of it. */
 .story-intro { max-width: none; }
 .about-outside.about-summary p:not(.about-subhead) { max-width: 70ch; }
+
+/* Outside of work: full-width boxes below the portrait + summary row */
+.story-header { margin-bottom: 0; }
+.about-outside#beyond-work { margin-top: 2rem; }
+.about-outside#beyond-work .beyond-work-grid {
+	grid-template-columns: repeat(3, 1fr);
+	gap: 1rem;
+}
+.about-outside#beyond-work .beyond-work-item {
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	padding: 1rem 1.25rem 1rem 3.25rem;
+	transition: border-color .3s var(--ease);
+}
+.about-outside#beyond-work .beyond-work-item:hover { border-color: var(--line-strong); }
+.about-outside#beyond-work .beyond-work-item .expertise-icon { left: 1.25rem; top: 1.05rem; }
+@media screen and (max-width: 900px) {
+	.about-outside#beyond-work .beyond-work-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media screen and (max-width: 560px) {
+	.about-outside#beyond-work .beyond-work-grid { grid-template-columns: 1fr; gap: .75rem; }
+	.about-outside#beyond-work .beyond-work-item { padding: .85rem 1rem .85rem 3rem; }
+	.about-outside#beyond-work .beyond-work-item .expertise-icon { left: 1rem; top: .9rem; }
+}
