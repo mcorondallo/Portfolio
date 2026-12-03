@@ -2850,3 +2850,8 @@ button.contact-copy.is-copied {
 .about-outside.about-summary p:not(.about-subhead) { margin: 0; }
 .about-outside.about-career { margin-top: clamp(2rem, 4vw, 2.75rem); padding-top: 1.5rem; }
 #main article .about-outside.about-career .about-subhead { margin: 0 0 .5rem; }
+
+/* About me: the right column fills the full width, so Summary / Outside of work
+   line up with the career block below instead of stopping short of it. */
+.story-intro { max-width: none; }
+.about-outside.about-summary p:not(.about-subhead) { max-width: 70ch; }
