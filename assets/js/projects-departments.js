@@ -40,7 +40,8 @@
 		'tableau-cv':     [],
 		'esp32':          [],
 		'smart-home':     [],
-		'sunrise':        []
+		'sunrise':        [],
+		'retro-console':  []
 	};
 
 	document.addEventListener('DOMContentLoaded', function () {
