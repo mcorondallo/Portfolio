@@ -2651,3 +2651,11 @@ button.contact-copy.is-copied {
 }
 
 
+
+/* Nominee badge: small and round, not full card width */
+.award-card img.award-badge {
+	width: 110px;
+	max-width: 40%;
+	border-radius: 0;
+	margin-top: 1.25rem;
+}
