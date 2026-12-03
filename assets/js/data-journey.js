@@ -74,7 +74,7 @@
 			id: 'decide', icon: 'fa-chart-bar', label: 'See & decide',
 			title: 'Reports that answer real questions',
 			what: 'Dashboards show what is happening now, and AI can predict what is coming next, so decisions are made earlier and with confidence.',
-			help: 'I build reports in Power BI and Tableau, and AI tools such as Nomos AI that flag risks before they happen.',
+			help: 'I build reports in Power BI and Tableau, and AI tools. You can really understand your data in depth and have a conversation with it using AI.',
 			tools: ['Power BI', 'Tableau', 'Microsoft Fabric', 'AI agents'],
 			projects: ['nomos-ai', 'process-mining', 'tableau-cv']
 		},
