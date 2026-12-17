@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1216 800" role="img" aria-labelledby="ls-title ls-desc">
+  <title id="ls-title">Life Sim: how one small task moves the whole widget</title>
+  <desc id="ls-desc">A task ticked in Microsoft To Do is collected every night by n8n, rated by an AI on four life pillars, and turned into scores by fixed rules. The scores change the radar shape, level, mascot mood, message and weekly wins. Every two hours the Raspberry Pi renders a widget image published for the phone home screen and Home Assistant. On Sundays a weekly recap is pushed to the phone.</desc>
+  <defs>
+    <linearGradient id="ls-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#102033"/>
+      <stop offset="1" stop-color="#151a3d"/>
+    </linearGradient>
+    <marker id="ls-gold" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#e0bd6a"/>
+    </marker>
+    <marker id="ls-blue" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#7c9aff"/>
+    </marker>
+    <filter id="ls-shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000" flood-opacity=".3"/>
+    </filter>
+    <style>
+      .t  { font-family: Sora, Arial, sans-serif; fill: #f8fbff; }
+      .h  { font-size: 19px; font-weight: 700; }
+      .s  { font-size: 14px; fill: #9fb3d1; }
+      .lane { font-family: Sora, Arial, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 2px; }
+      .box { fill: #1b2a4a; stroke: #2f4673; stroke-width: 1.5; }
+      .hot { fill: #2a2a3f; stroke: #e0bd6a; stroke-width: 2; }
+      .num { font-family: Sora, Arial, sans-serif; font-size: 13px; font-weight: 800; fill: #102033; }
+    </style>
+  </defs>
+
+  <rect width="1216" height="800" rx="32" fill="url(#ls-bg)"/>
+
+  <text class="t" x="48" y="66" font-size="30" font-weight="800">Life Sim: one small task moves the whole widget</text>
+  <text class="t s" x="48" y="98" font-size="16">How a ticked Microsoft To Do task travels through my Raspberry Pi to my phone's home screen</text>
+
+  <!-- ===== Row A: nightly pipeline ===== -->
+  <text class="lane" x="48" y="146" fill="#64ffda">EVERY NIGHT · 22:00 · n8n WORKFLOW</text>
+  <g filter="url(#ls-shadow)">
+    <rect class="hot" x="48"  y="162" width="200" height="118" rx="16"/>
+    <rect class="box" x="278" y="162" width="200" height="118" rx="16"/>
+    <rect class="box" x="508" y="162" width="200" height="118" rx="16"/>
+    <rect class="box" x="738" y="162" width="200" height="118" rx="16"/>
+    <rect class="box" x="968" y="162" width="200" height="118" rx="16"/>
+  </g>
+  <g>
+    <circle cx="74"  cy="190" r="13" fill="#e0bd6a"/><text class="num" x="74"  y="195" text-anchor="middle">1</text>
+    <circle cx="304" cy="190" r="13" fill="#e0bd6a"/><text class="num" x="304" y="195" text-anchor="middle">2</text>
+    <circle cx="534" cy="190" r="13" fill="#e0bd6a"/><text class="num" x="534" y="195" text-anchor="middle">3</text>
+    <circle cx="764" cy="190" r="13" fill="#e0bd6a"/><text class="num" x="764" y="195" text-anchor="middle">4</text>
+    <circle cx="994" cy="190" r="13" fill="#e0bd6a"/><text class="num" x="994" y="195" text-anchor="middle">5</text>
+  </g>
+  <text class="t h" x="96"  y="197">Tick a task</text>
+  <text class="t s" x="68"  y="234">Microsoft To Do</text>
+  <text class="t s" x="68"  y="256">on my phone</text>
+
+  <text class="t h" x="326" y="197">Collect</text>
+  <text class="t s" x="298" y="234">New completed tasks</text>
+  <text class="t s" x="298" y="256">via Microsoft Graph</text>
+
+  <text class="t h" x="556" y="197">AI rates impact</text>
+  <text class="t s" x="528" y="234">0 to 3 on each pillar</text>
+  <text class="t s" x="528" y="256">LLM via OpenRouter</text>
+
+  <text class="t h" x="786" y="197">Apply rules</text>
+  <text class="t s" x="758" y="234">+5 a point, up to ×2 if low</text>
+  <text class="t s" x="758" y="256">−7% erosion a day</text>
+
+  <text class="t h" x="1016" y="197">Pillar scores</text>
+  <text class="t s" x="988" y="234">Mental · Physical</text>
+  <text class="t s" x="988" y="256">Future · Self-care</text>
+
+  <g fill="none" stroke="#e0bd6a" stroke-width="4" stroke-linecap="round" marker-end="url(#ls-gold)">
+    <path d="M250 221H272"/>
+    <path d="M480 221H502"/>
+    <path d="M710 221H732"/>
+    <path d="M940 221H962"/>
+  </g>
+
+  <!-- ===== Row B: the ripple ===== -->
+  <text class="lane" x="48" y="330" fill="#e0bd6a">THE RIPPLE · WHAT ONE TASK CHANGES</text>
+  <g fill="none" stroke="#e0bd6a" stroke-width="3" stroke-linecap="round">
+    <path d="M1068 282V348"/>
+    <path d="M148 348H1068"/>
+  </g>
+  <g fill="none" stroke="#e0bd6a" stroke-width="3" stroke-linecap="round" marker-end="url(#ls-gold)">
+    <path d="M148 348V366"/>
+    <path d="M378 348V366"/>
+    <path d="M608 348V366"/>
+    <path d="M838 348V366"/>
+    <path d="M1068 348V366"/>
+  </g>
+  <g filter="url(#ls-shadow)">
+    <rect class="box" x="48"  y="372" width="200" height="84" rx="14"/>
+    <rect class="box" x="278" y="372" width="200" height="84" rx="14"/>
+    <rect class="box" x="508" y="372" width="200" height="84" rx="14"/>
+    <rect class="box" x="738" y="372" width="200" height="84" rx="14"/>
+    <rect class="box" x="968" y="372" width="200" height="84" rx="14"/>
+  </g>
+  <text class="t h" x="68"  y="406">Radar shape</text>
+  <text class="t s" x="68"  y="434">the four pillars</text>
+  <text class="t h" x="298" y="406">Level 1 to 5</text>
+  <text class="t s" x="298" y="434">and its colour</text>
+  <text class="t h" x="528" y="406">Mascot mood</text>
+  <text class="t s" x="528" y="434">rested to armoured</text>
+  <text class="t h" x="758" y="406">Kind message</text>
+  <text class="t s" x="758" y="434">AI-written, never guilt</text>
+  <text class="t h" x="988" y="406">Wins of the week</text>
+  <text class="t s" x="988" y="434">two short highlights</text>
+
+  <!-- gather into the renderer -->
+  <g fill="none" stroke="#7c9aff" stroke-width="2.5" stroke-linecap="round" opacity=".85">
+    <path d="M148 458V478M378 458V478M608 458V478M838 458V478M1068 458V478"/>
+    <path d="M148 478H1068"/>
+  </g>
+  <path d="M198 478V532" fill="none" stroke="#7c9aff" stroke-width="2.5" stroke-linecap="round" marker-end="url(#ls-blue)"/>
+
+  <!-- ===== Row C: render & publish ===== -->
+  <text class="lane" x="400" y="516" fill="#64ffda">EVERY 2 HOURS · ON THE PI</text>
+  <g filter="url(#ls-shadow)">
+    <rect class="box" x="48"  y="538" width="300" height="104" rx="16"/>
+    <rect class="box" x="388" y="538" width="300" height="104" rx="16"/>
+    <rect class="hot" x="728" y="538" width="200" height="104" rx="16"/>
+    <rect class="box" x="968" y="538" width="200" height="104" rx="16"/>
+  </g>
+  <text class="t h" x="68"  y="574">Render the widget</text>
+  <text class="t s" x="68"  y="602">Python draws SVG, saves a PNG</text>
+  <text class="t s" x="68"  y="624">last image stays if a run fails</text>
+  <text class="t h" x="408" y="574">Publish the image</text>
+  <text class="t s" x="408" y="602">Tailscale Funnel, behind an</text>
+  <text class="t s" x="408" y="624">unguessable link. No data API.</text>
+  <text class="t h" x="748" y="574">Phone widget</text>
+  <text class="t s" x="748" y="602">home screen (KWGT)</text>
+  <text class="t s" x="748" y="624">the loop closes here</text>
+  <text class="t h" x="988" y="574">Home Assistant</text>
+  <text class="t s" x="988" y="602">dashboard tile</text>
+  <text class="t s" x="988" y="624">same image</text>
+
+  <g fill="none" stroke="#7c9aff" stroke-width="2.5" stroke-linecap="round" marker-end="url(#ls-blue)">
+    <path d="M350 590H382"/>
+    <path d="M690 590H722"/>
+    <path d="M198 644V664H1068V650"/>
+  </g>
+  <text class="t s" x="560" y="686" font-size="13">also copied straight into Home Assistant</text>
+
+  <!-- ===== Row D: weekly recap ===== -->
+  <g filter="url(#ls-shadow)">
+    <rect class="box" x="48" y="704" width="1120" height="60" rx="16"/>
+  </g>
+  <rect x="64" y="718" width="150" height="32" rx="16" fill="#64ffda"/>
+  <text x="139" y="739" text-anchor="middle" font-family="Sora, Arial, sans-serif" font-size="13" font-weight="800" fill="#102033">SUNDAY 18:00</text>
+  <text class="t" x="232" y="740" font-size="15">Weekly recap: n8n gathers the week's completed tasks, an AI writes a short summary, and ntfy pushes it to my phone.</text>
+</svg>

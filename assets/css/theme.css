@@ -1307,6 +1307,29 @@ h1.major, h2.major, h3.major, h4.major, h5.major, h6.major,
 	border: 1px solid var(--line);
 }
 
+.project-panel-figure {
+	flex: 1 1 100%;
+	margin: 0;
+}
+
+.project-panel-figure a {
+	display: block;
+}
+
+.project-panel-figure img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: var(--radius);
+	border: 1px solid var(--line);
+}
+
+#main article .project-panel-figure figcaption {
+	margin-top: .5rem;
+	font-size: .8125rem;
+	color: var(--text-muted);
+}
+
 #main article .project-panel p,
 .project-panel li {
 	font-size: .9375rem;

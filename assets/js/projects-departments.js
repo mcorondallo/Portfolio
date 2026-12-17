@@ -38,6 +38,8 @@
 		'power-apps':     ['hr'],
 		'eni-course':     ALL,
 		'tableau-cv':     [],
+		'homelab':        [],
+		'life-sim':       [],
 		'esp32':          [],
 		'smart-home':     [],
 		'sunrise':        [],

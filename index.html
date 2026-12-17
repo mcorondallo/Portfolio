@@ -753,10 +753,75 @@
 								<button type="button" class="projects-category-header" aria-expanded="false">
 									<i class="fas fa-microchip category-icon"></i>
 									<span class="category-title">Personal & Hardware Projects</span>
-									<span class="category-count">4</span>
+									<span class="category-count">6</span>
 									<i class="fas fa-chevron-down category-chevron"></i>
 								</button>
 								<div class="projects-category-body">
+									<div class="project-expander-item" data-project="homelab">
+										<div class="project-expander-header">
+											<h3><i class="fas fa-server"></i> Self-Hosted Home Server – Raspberry Pi &amp; Living Architecture Map</h3>
+											<span class="expander-icon">▼</span>
+										</div>
+										<div class="project-expander-content">
+											<div class="project-panel">
+												<div class="project-panel-row">
+													<div class="project-panel-text">
+														<p>In short: one Raspberry Pi (a credit-card-sized computer) runs the tools behind my other personal projects, managed the way I would run a company BI platform: everything written down as code, backed up, monitored, and private by default.</p>
+														<p><strong>What runs on it:</strong></p>
+														<ul>
+															<li>10 services in Docker (a tool that packages software so it runs the same everywhere), including n8n automations, Home Assistant with Zigbee devices, a password manager, a private Git server, a PostgreSQL database for my job-search assistant, a dashboard and push notifications</li>
+															<li>Every configuration file is kept in Git (version history), so any service can be rebuilt from scratch</li>
+														</ul>
+														<p><strong>Security and reliability:</strong></p>
+														<ul>
+															<li>Private by default: services are reachable only from my own devices through Tailscale (a private network). Only a short, checked list of addresses is public</li>
+															<li>Weekly backups, encrypted on the Pi before they are copied to Google Drive, with 90 days of history</li>
+															<li>A health check every 5 minutes (disk, memory, temperature, containers, backups, certificates, public routes) sends alerts to my phone, plus an outside service that emails me if the Pi itself goes silent</li>
+														</ul>
+														<p><strong>The living architecture map:</strong> I wrote a Python generator that reads the running system (containers, networks, storage, scheduled jobs and access routes) and draws an interactive map of 50+ components and how they connect. Only what can't be discovered, such as the purpose of each service, is written by hand. New services appear on their own and are flagged until they are documented, so the diagram can't drift out of date. Filtered views answer the questions that matter: who can reach what, where data lives and how I get alerted. A public version strips everything an attacker could use (addresses, ports, versions, paths, account names and security findings), which is the one shown below.</p>
+														<p><strong>Why it matters:</strong> it's the same approach I bring to BI governance: documentation generated from the real system, clear ownership of access, and checks that tell you when something breaks before a user does.</p>
+														<div class="project-stack"><span class="project-stack-label">Tech Stack</span><span class="skill-tag">Raspberry Pi</span><span class="skill-tag">Docker</span><span class="skill-tag">Tailscale</span><span class="skill-tag">Python</span><span class="skill-tag">systemd</span><span class="skill-tag">n8n</span><span class="skill-tag">Home Assistant</span><span class="skill-tag">PostgreSQL</span><span class="skill-tag">Git</span><span class="skill-tag">rclone</span><span class="skill-tag">Claude Code</span></div>
+													</div>
+													<figure class="project-panel-figure">
+														<a href="assets/images/pi-architecture-map.jpg" target="_blank" rel="noopener"><img src="assets/images/pi-architecture-map.jpg" alt="Interactive architecture map of the home server: outside access on the left, Tailscale entry points, containers, scheduled jobs and stored data, with alert and backup connections drawn as coloured arrows" loading="lazy" decoding="async" onerror="this.closest('.project-panel-figure').remove()"></a>
+														<figcaption>The public version of the generated map (click to enlarge).</figcaption>
+													</figure>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="project-expander-item" data-project="life-sim">
+										<div class="project-expander-header">
+											<h3><i class="fas fa-seedling"></i> Life Sim – A Wellbeing Widget Fed by Microsoft To Do</h3>
+											<span class="expander-icon">▼</span>
+										</div>
+										<div class="project-expander-content">
+											<div class="project-panel">
+												<div class="project-panel-row">
+													<div class="project-panel-text">
+														<p>In short: a game-like widget on my phone's home screen that turns the tasks I tick off in Microsoft To Do into four "life pillars" (Mental, Physical, Future and Self-care). It runs on my self-hosted home server (see the project above) and is meant to be encouraging, never judging.</p>
+														<p><strong>One small task moves everything:</strong></p>
+														<ul>
+															<li>Every night, an n8n workflow (an automation tool) collects the tasks I completed through Microsoft Graph (Microsoft's data API)</li>
+															<li>An AI model rates each task's impact on each pillar, from 0 to 3, and returns structured data that is checked before use. If the answer is invalid, nothing changes</li>
+															<li>Simple, readable rules turn this into scores: each point adds to its pillar, a pillar that is low gets up to twice the boost so it can catch up, and every pillar slowly erodes when nothing happens</li>
+															<li>The new scores change the whole widget at once: the shape of the chart, the level and its colour, the mascot's mood, a short kind message and the week's two biggest wins</li>
+														</ul>
+														<p><strong>From server to phone:</strong> every 2 hours a Python script draws the widget as an image and publishes it for the phone widget and my Home Assistant dashboard. The phone only ever downloads a picture, never my task data. On Sunday evenings, a second workflow sends a short AI-written summary of my week as a push notification.</p>
+														<p><strong>Design choices:</strong> the tone rules are written into the AI instructions (no guilt, no scores or percentages in the message), every rule lives in one clearly labelled configuration block so it can be tuned (erosion was softened from −15% to −7% a day after real use), and a fallback message is used whenever the AI answer is missing or too short.</p>
+														<div class="project-stack"><span class="project-stack-label">Tech Stack</span><span class="skill-tag">n8n</span><span class="skill-tag">Microsoft To Do</span><span class="skill-tag">Microsoft Graph</span><span class="skill-tag">OpenRouter</span><span class="skill-tag">AI Agents</span><span class="skill-tag">JavaScript</span><span class="skill-tag">Python</span><span class="skill-tag">SVG</span><span class="skill-tag">KWGT</span><span class="skill-tag">ntfy</span><span class="skill-tag">Raspberry Pi</span></div>
+													</div>
+													<div class="project-panel-media">
+														<img src="assets/images/life-sim-mockup.svg" alt="Concept mockup of a phone home screen: a widget with a four-petal flower where each petal is a life pillar, level 4 of 5 and a kind message, above a weekly recap notification" loading="lazy" decoding="async" onerror="this.closest('.project-panel-media').remove()">
+													</div>
+													<figure class="project-panel-figure">
+														<a href="assets/images/life-sim-flow.svg" target="_blank" rel="noopener"><img src="assets/images/life-sim-flow.svg" alt="Diagram: a ticked task is collected nightly by n8n, rated by an AI and turned into pillar scores by rules, which change the radar, level, mascot, message and wins; every 2 hours the Pi renders and publishes the widget image for the phone and Home Assistant; a weekly recap is pushed on Sundays" loading="lazy" decoding="async" onerror="this.closest('.project-panel-figure').remove()"></a>
+														<figcaption>How it works (click to enlarge). The phone above is an illustrative concept, not a screenshot of the real widget.</figcaption>
+													</figure>
+												</div>
+											</div>
+										</div>
+									</div>
 									<div class="project-expander-item" data-project="esp32">
 										<div class="project-expander-header">
 											<h3><i class="fas fa-tablet-alt"></i> ESP32 Desk Controller – Spotify, Home Assistant, n8n &amp; To Do</h3>
