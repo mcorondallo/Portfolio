@@ -795,31 +795,29 @@
 									</div>
 									<div class="project-expander-item" data-project="life-sim">
 										<div class="project-expander-header">
-											<h3><i class="fas fa-seedling"></i> Life Sim – A Wellbeing Widget Fed by Microsoft To Do</h3>
+											<h3><i class="fas fa-seedling"></i> Life Sim – My To-Do List as a Phone Widget</h3>
 											<span class="expander-icon">▼</span>
 										</div>
 										<div class="project-expander-content">
 											<div class="project-panel">
 												<div class="project-panel-row">
 													<div class="project-panel-text">
-														<p>In short: a game-like widget on my phone's home screen that turns the tasks I tick off in Microsoft To Do into four "life pillars" (Mental, Physical, Future and Self-care). It runs on my self-hosted home server (see the project above) and is meant to be encouraging, never judging.</p>
-														<p><strong>One small task moves everything:</strong></p>
+														<p><img src="assets/images/microsoft-todo-logo.svg" alt="Microsoft To Do logo" width="32" height="26" style="vertical-align:middle;margin-right:.5rem">My Microsoft To Do list, turned into a widget on my phone's home screen. I tick off tasks as usual, and the widget shows whether I'm looking after every side of my life: Mental, Physical, Future and Self-care. It is there to encourage me, never to judge.</p>
+														<p><strong>Features:</strong></p>
 														<ul>
-															<li>Every night, an n8n workflow (an automation tool) collects the tasks I completed through Microsoft Graph (Microsoft's data API)</li>
-															<li>An AI model rates each task's impact on each pillar, from 0 to 3, and returns structured data that is checked before use. If the answer is invalid, nothing changes</li>
-															<li>Simple, readable rules turn this into scores: each point adds to its pillar, a pillar that is low gets up to twice the boost so it can catch up, and every pillar slowly erodes when nothing happens</li>
-															<li>The new scores change the whole widget at once: the shape of the chart, the level and its colour, the mascot's mood, a short kind message and the week's two biggest wins</li>
+															<li><strong>My week in one look:</strong> every Sunday evening, a short summary of what I did arrives on my phone as a notification, through an app called ntfy</li>
+															<li><strong>Sorted for me:</strong> an AI decides which side of life each finished task belongs to. If I disagree, I can change it and the scores follow</li>
+															<li><strong>One small idea a day:</strong> something simple for the side I've neglected most, such as reading ten pages in a park</li>
+															<li><strong>A panda that grows with me:</strong> it earns new armour as my scores rise, and celebrates when I finish the idea of the day</li>
 														</ul>
-														<p><strong>From server to phone:</strong> every 2 hours a Python script draws the widget as an image and publishes it for the phone widget and my Home Assistant dashboard. The phone only ever downloads a picture, never my task data. On Sunday evenings, a second workflow sends a short AI-written summary of my week as a push notification.</p>
-														<p><strong>Design choices:</strong> the tone rules are written into the AI instructions (no guilt, no scores or percentages in the message), every rule lives in one clearly labelled configuration block so it can be tuned (erosion was softened from −15% to −7% a day after real use), and a fallback message is used whenever the AI answer is missing or too short.</p>
-														<div class="project-stack"><span class="project-stack-label">Tech Stack</span><span class="skill-tag">n8n</span><span class="skill-tag">Microsoft To Do</span><span class="skill-tag">Microsoft Graph</span><span class="skill-tag">OpenRouter</span><span class="skill-tag">AI Agents</span><span class="skill-tag">JavaScript</span><span class="skill-tag">Python</span><span class="skill-tag">SVG</span><span class="skill-tag">KWGT</span><span class="skill-tag">ntfy</span><span class="skill-tag">Raspberry Pi</span></div>
+														<div class="project-stack"><span class="project-stack-label">Tech Stack</span><span class="skill-tag">Microsoft To Do</span><span class="skill-tag">n8n</span><span class="skill-tag">ntfy</span><span class="skill-tag">Microsoft Graph</span><span class="skill-tag">OpenRouter</span><span class="skill-tag">JavaScript</span><span class="skill-tag">Python</span><span class="skill-tag">Claude Android widget</span><span class="skill-tag">GitHub Gist</span><span class="skill-tag">Raspberry Pi</span></div>
 													</div>
 													<div class="project-panel-media">
-														<img src="assets/images/life-sim-mockup.svg" alt="Concept mockup of a phone home screen: a widget with a four-petal flower where each petal is a life pillar, level 4 of 5 and a kind message, above a weekly recap notification" loading="lazy" decoding="async" onerror="this.closest('.project-panel-media').remove()">
+														<img src="assets/images/life-sim-widget.webp" width="860" height="1600" alt="A phone screen with the Life Sim widget in two sizes. Large: an armoured panda at level 7, a radar chart of the four pillars and today's quest, 'Read ten pages in a park'. Wide: the quest is done, with stars around the panda and a kind message" loading="lazy" decoding="async" onerror="this.closest('.project-panel-media').remove()">
 													</div>
 													<figure class="project-panel-figure">
-														<a href="assets/images/life-sim-flow.svg" target="_blank" rel="noopener"><img src="assets/images/life-sim-flow.svg" alt="Diagram: a ticked task is collected nightly by n8n, rated by an AI and turned into pillar scores by rules, which change the radar, level, mascot, message and wins; every 2 hours the Pi renders and publishes the widget image for the phone and Home Assistant; a weekly recap is pushed on Sundays" loading="lazy" decoding="async" onerror="this.closest('.project-panel-figure').remove()"></a>
-														<figcaption>How it works (click to enlarge). The phone above is an illustrative concept, not a screenshot of the real widget.</figcaption>
+														<a href="assets/images/life-sim-flow.svg" target="_blank" rel="noopener"><img src="assets/images/life-sim-flow.svg" alt="Diagram: I tick a task in Microsoft To Do, an AI sorts it, my scores move and the widget updates with one idea for today; doing it starts the loop again. Every Sunday a summary of my week arrives through ntfy, and a page lets me look back and change how a task was sorted" loading="lazy" decoding="async" onerror="this.closest('.project-panel-figure').remove()"></a>
+														<figcaption>How it works (click to enlarge). The widget picture is rendered from its real code, with sample data.</figcaption>
 													</figure>
 												</div>
 											</div>
